@@ -1,6 +1,6 @@
 Ce site CineCréa permet de gerer la reservation, creation de compte, delivrance des tickets, et la gestion des roles, telque admin, vendeur, client avec une vigilence sur la securité (JWT...)
 
-1. Côté FastAPI (Backend sécurisé)
+1. Côté (Backend sécurisé)
 Le backend doit avoir accès à la SERVICE_ROLE_KEY pour faire des opérations administratives sur Supabase (bypass RLS), mais pour l'instant le fasapi fera l'ojet d'une prochaine étape du develippement.
 
 # app_cinecrea.py (FastAPI)
