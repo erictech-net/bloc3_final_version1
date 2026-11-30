@@ -11,11 +11,11 @@ st.set_page_config(
     page_title="Cinéma, des films, des séances et de bons moments à partager.",
     page_icon="🎬",
     layout="wide",
+)
 # À la fin de la page :
 st.divider()
 st.caption("CineCréa, des films, des séances et de bons moments à partager. · À bientôt dans nos salles 🍿")
 
-)
 
 st.set_page_config(page_title="🎬 CinéCréa & séances", page_icon="🎬", layout="wide")
 apply_theme()
