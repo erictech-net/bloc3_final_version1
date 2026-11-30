@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 import streamlit as st
 from supabase import create_client
 from theme import apply_theme
-from pages import rgpd_consentement
+#from pages import rgpd_consentement
 
 
 # Espace client, Espace vendeur et Administration.
@@ -444,4 +444,4 @@ if user and profile and profile.get("role") == "admin":
 
 def main() -> None:
     apply_theme()
-    rgpd_consentement
+    #rgpd_consentement
