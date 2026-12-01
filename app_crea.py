@@ -12,15 +12,12 @@ st.set_page_config(
     page_icon="🎬",
     layout="wide",
 )
-# À la fin de la page :
-st.divider()
-st.caption("CineCréa, des films, des séances et de bons moments à partager. · À bientôt dans nos salles 🍿")
 
 
 st.set_page_config(page_title="🎬 CinéCréa & séances", page_icon="🎬", layout="wide")
 apply_theme()
 
-# Ensuite, ton menu et le rendu de la page sélectionnée
+# Ensuite, mon menu et le rendu de la page sélectionnée
 
 def get_supabase():
     # Client distinct par session Streamlit, jamais partagé entre visiteurs.
@@ -443,5 +440,8 @@ if user and profile and profile.get("role") == "admin":
         st.error("Impossible de charger les réservations admin.")
 
 def main() -> None:
+
+st.divider()
+st.caption("CineCréa, des films, des séances et de bons moments à partager. · À bientôt dans nos salles 🍿")
     apply_theme()
     #rgpd_consentement
