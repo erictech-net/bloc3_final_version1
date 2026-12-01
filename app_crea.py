@@ -5,18 +5,20 @@ from supabase import create_client
 from theme import apply_theme
 #from pages import rgpd_consentement
 
-
+st.divider()
 # Espace client, Espace vendeur et Administration.
 st.set_page_config(
-    page_title="Cinéma, des films, des séances et de bons moments à partager.",
+    page_title="CinéCréa, des films & des séances.",
     page_icon="🎬",
     layout="wide",
 )
 
 
 st.set_page_config(page_title="🎬 CinéCréa & séances", page_icon="🎬", layout="wide")
-apply_theme()
+st.title("CINECREA, votre espace cinéma _ projet beta ")
 
+apply_theme()
+st.header("BIENVENUE DANS VOTRE ESPACE CINECREA")
 # Ensuite, mon menu et le rendu de la page sélectionnée
 
 def get_supabase():
@@ -441,7 +443,8 @@ if user and profile and profile.get("role") == "admin":
 
 def main() -> None:
 
-st.divider()
+
 st.caption("CineCréa, des films, des séances et de bons moments à partager. · À bientôt dans nos salles 🍿")
+st.write("Projet en cours, de teste ")
     apply_theme()
     #rgpd_consentement
