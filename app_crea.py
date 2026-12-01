@@ -7,6 +7,7 @@ from theme import apply_theme
 
 st.divider()
 st.caption("CineCréa, des films, des séances et de bons moments à partager. · À bientôt dans nos salles 🍿")
+st.write("Projet en cours, de test ")
 # Espace client, Espace vendeur et Administration.
 st.set_page_config(
     page_title="CinéCréa, des films & des séances.",
@@ -446,6 +447,6 @@ def main() -> None:
 
 
 
-st.write("Projet en cours, de test ")
+
     apply_theme()
     #rgpd_consentement
