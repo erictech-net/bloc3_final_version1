@@ -451,6 +451,45 @@ if user and profile and profile.get("role") == "admin":
     except Exception:
         st.error("Impossible de charger les réservations admin.")
 
+
+st.markdown("""
+    <style>
+        /* Force le footer à rester en bas de page */
+        .footer {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            background-color: #f0f2f6;
+            color: #595959;
+            padding: 10px 0;
+            text-align: center;
+            z-index: 1000;
+            border-top: 1px solid #d9d9d9;
+            font-size: 0.85rem;
+        }
+        .footer a {
+            color: #1f77b4;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        /* Cache le footer par défaut de Streamlit */
+        .stApp > footer {
+            visibility: hidden;
+        }
+    </style>
+
+    <div class="footer">
+        <strong>CinéCréa</strong> | Tous droits réservés © 2024
+        <br><br>
+        <em>Ce site est un projet académique issu de cours de développement.</em>
+    </div>
+""", unsafe_allow_html=True)
+
 def main() -> None:
 
 
