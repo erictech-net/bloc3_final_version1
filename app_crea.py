@@ -5,26 +5,31 @@ from supabase import create_client
 from theme import apply_theme
 #from pages import rgpd_consentement
 
-st.divider()
-st.caption("CineCréa, des films, des séances et de bons moments à partager. · À bientôt dans nos salles 🍿")
-st.write("Projet en cours, de test ")
-# Espace client, Espace vendeur et Administration.
 st.set_page_config(
-    page_title="CinéCréa, des films & des séances.",
+    page_title="CinéCréa & séances",
     page_icon="🎬",
     layout="wide",
 )
 
+# 3. EN-TÊTE PROFESSIONNEL
+st.title("CinéCréa & séances")
+st.header("BIENVENUE DANS VOTRE ESPACE CINÉMA")
+st.markdown("_Projet académique en cours de développement (Version Bêta)_")
 
-st.set_page_config(page_title="🎬 CinéCréa & séances", page_icon="🎬", layout="wide")
-st.title("CINECREA, votre espace cinéma _ projet beta ")
+# --- Mon pied de page
+st.divider()
+st.markdown("""
+    <div style='text-align: center; color: gray; font-size: 0.9em;'>
+        <strong>CinéCréa</strong> : Des films, des séances et de bons moments à partager. · À bientôt dans nos salles 🍿<br><br>
+        <em>Ce site est un projet académique issu de cours de développement. Tous droits réservés.</em>
+    </div>
+""", unsafe_allow_html=True)
+#
 
-apply_theme()
-st.header("BIENVENUE DANS VOTRE ESPACE CINECREA")
 # Ensuite, mon menu et le rendu de la page sélectionnée
 
 def get_supabase():
-    # Client distinct par session Streamlit, jamais partagé entre visiteurs.
+    # Client distinct par session Streamlit, je dois jamais partager entre visiteurs.
     if "supabase_client" not in st.session_state:
         st.session_state.supabase_client = create_client(
             st.secrets["SUPABASE_URL"],
