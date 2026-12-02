@@ -451,82 +451,14 @@ if user and profile and profile.get("role") == "admin":
     except Exception:
         st.error("Impossible de charger les réservations admin.")
 
-st.markdown("""
-    <style>
-        /* Style du conteneur du footer */
-        .footer {
-            position: fixed;
-            left: 0;
-            bottom: 0;
-            width: 100%;
-            /* Dégradé de Vert Foncé (#0a3d2e) vers Violet Profond (#4a148c) */
-            background: linear-gradient(90deg, #0a3d2e 0%, #4a148c 100%);
-            color: #ffffff; /* Texte blanc pur */
-            padding: 15px 0;
-            text-align: center;
-            z-index: 1000;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.2); /* Légère ombre pour détacher du contenu */
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        /* Style des liens */
-        .footer a {
-            color: #ffffff;
-            text-decoration: none;
-            margin: 0 12px;
-            font-weight: 600;
-            opacity: 0.9;
-            transition: opacity 0.3s ease;
-        }
-        
-        /* Effet au survol des liens */
-        .footer a:hover {
-            opacity: 1;
-            text-decoration: underline;
-        }
-
-        /* Séparateur entre les lignes du footer */
-        .footer-sep {
-            color: rgba(255, 255, 255, 0.5);
-            margin: 0 8px;
-        }
-
-        /* Masquer le footer natif de Streamlit */
-        .stApp > footer {
-            visibility: hidden;
-        }
-        
-        /* Espace en bas de page pour éviter que le contenu ne soit caché */
-        .stApp > div:last-child {
-            margin-bottom: 80px;
-        }
-    </style>
-
-    <div class="footer">
-        <!-- Ligne 1 : Navigation -->
-        <a href="#">Accueil</a>
-        <span class="footer-sep">•</span>
-        <a href="#">Films</a>
-        <span class="footer-sep">•</span>
-        <a href="#">Espace Client</a>
-        <span class="footer-sep">•</span>
-        <a href="#">Contact</a>
-        
-        <br><br>
-
-        <!-- Ligne 2 : Marque et Copyright -->
-        <strong>CinéCréa</strong>
-        <span class="footer-sep">|</span>
-        Tous droits réservés © 2024
-        
-        <br><br>
-
-        <!-- Ligne 3 : Mention Académique -->
-        <em style="opacity: 0.85; font-size: 0.9em;">
-            Projet académique issu de cours de développement.
-        </em>
-    </div>
-""", unsafe_allow_html=True)
+st.divider()
+st.markdown(
+    "<div style='background: linear-gradient(90deg, #0a3d2e, #4a148c); padding: 10px; border-radius: 8px; text-align: center;'>\n"
+    "    <p style='color: white; margin: 0; font-weight: bold;'>CinéCréa © 2024 — Tous droits réservés</p>\n"
+    "    <p style='color: white; margin: 5px 0 0 0; font-size: 0.85em; opacity: 0.9;'>Projet académique issu de cours de développement.</p>\n"
+    "</div>", 
+    unsafe_allow_html=True
+)
 
 def main() -> None:
 
