@@ -451,42 +451,80 @@ if user and profile and profile.get("role") == "admin":
     except Exception:
         st.error("Impossible de charger les réservations admin.")
 
-
 st.markdown("""
     <style>
-        /* Force le footer à rester en bas de page */
+        /* Style du conteneur du footer */
         .footer {
             position: fixed;
             left: 0;
             bottom: 0;
             width: 100%;
-            background-color: #f0f2f6;
-            color: #595959;
-            padding: 10px 0;
+            /* Dégradé de Vert Foncé (#0a3d2e) vers Violet Profond (#4a148c) */
+            background: linear-gradient(90deg, #0a3d2e 0%, #4a148c 100%);
+            color: #ffffff; /* Texte blanc pur */
+            padding: 15px 0;
             text-align: center;
             z-index: 1000;
-            border-top: 1px solid #d9d9d9;
-            font-size: 0.85rem;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.2); /* Légère ombre pour détacher du contenu */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+
+        /* Style des liens */
         .footer a {
-            color: #1f77b4;
+            color: #ffffff;
             text-decoration: none;
-            margin: 0 10px;
-            font-weight: bold;
+            margin: 0 12px;
+            font-weight: 600;
+            opacity: 0.9;
+            transition: opacity 0.3s ease;
         }
+        
+        /* Effet au survol des liens */
         .footer a:hover {
+            opacity: 1;
             text-decoration: underline;
         }
-        /* Cache le footer par défaut de Streamlit */
+
+        /* Séparateur entre les lignes du footer */
+        .footer-sep {
+            color: rgba(255, 255, 255, 0.5);
+            margin: 0 8px;
+        }
+
+        /* Masquer le footer natif de Streamlit */
         .stApp > footer {
             visibility: hidden;
+        }
+        
+        /* Espace en bas de page pour éviter que le contenu ne soit caché */
+        .stApp > div:last-child {
+            margin-bottom: 80px;
         }
     </style>
 
     <div class="footer">
-        <strong>CinéCréa</strong> | Tous droits réservés © 2024
+        <!-- Ligne 1 : Navigation -->
+        <a href="#">Accueil</a>
+        <span class="footer-sep">•</span>
+        <a href="#">Films</a>
+        <span class="footer-sep">•</span>
+        <a href="#">Espace Client</a>
+        <span class="footer-sep">•</span>
+        <a href="#">Contact</a>
+        
         <br><br>
-        <em>Ce site est un projet académique issu de cours de développement.</em>
+
+        <!-- Ligne 2 : Marque et Copyright -->
+        <strong>CinéCréa</strong>
+        <span class="footer-sep">|</span>
+        Tous droits réservés © 2024
+        
+        <br><br>
+
+        <!-- Ligne 3 : Mention Académique -->
+        <em style="opacity: 0.85; font-size: 0.9em;">
+            Projet académique issu de cours de développement.
+        </em>
     </div>
 """, unsafe_allow_html=True)
 
