@@ -10,6 +10,8 @@ st.set_page_config(
     page_icon="🎬",
     layout="wide",
 )
+apply_theme()
+st.header(" Séance en 3 clic 🕺 ")
 
 # 3. EN-TÊTE PROFESSIONNEL
 st.title("CinéCréa & séances")
@@ -24,7 +26,8 @@ st.markdown("""
         <em>Ce site est un projet académique issu de cours de développement. Tous droits réservés.</em>
     </div>
 """, unsafe_allow_html=True)
-#
+
+
 
 # Ensuite, mon menu et le rendu de la page sélectionnée
 
