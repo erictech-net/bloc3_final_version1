@@ -1,32 +1,38 @@
 import streamlit as st
-from supabase import create_client
+from supabase import create_client, Client
+from dotenv import load_dotenv
+load_dotenv()
 
+@st.cache_resource
 
-def new_supabase_client():
+def new_supabase_client() -> Client:
+    """Crée un client Supabase avec la clé publique (publishable).
+    La sécurité repose sur les politiques RLS côté base."""
     url = st.secrets["SUPABASE_URL"].strip()
-    anon_key = st.secrets["SUPABASE_ANON_KEY"].strip()
+    key = st.secrets["SUPABASE_PUBLISHABLE_KEY"].strip()
 
     if not url.startswith("https://"):
         raise RuntimeError("SUPABASE_URL doit utiliser HTTPS.")
+    if not key:
+        raise RuntimeError("Votre clé backend est vide.")
 
-    if not anon_key:
-        raise RuntimeError("La clé anon Supabase est manquante.")
-
-    return create_client(url, anon_key)
+    return create_client(url, key)
 
 
 def clear_login():
+    """Supprime la session locale de Streamlit."""
     for key in ("access_token", "refresh_token", "user_email", "user_role"):
         st.session_state.pop(key, None)
 
 
 def save_session(session):
+    """Mémorise les jetons dans st.session_state (propre à chaque navigateur)."""
     st.session_state["access_token"] = session.access_token
     st.session_state["refresh_token"] = session.refresh_token
 
 
 def get_context(required_role=None):
-    """Vérifie la session auprès de Supabase et retourne (client, user, profile)."""
+    """Vérifie la session et retourne (client, user, profile), ou None."""
     access_token = st.session_state.get("access_token")
     refresh_token = st.session_state.get("refresh_token")
 
@@ -36,26 +42,24 @@ def get_context(required_role=None):
     try:
         client = new_supabase_client()
 
-        # Le SDK peut renouveler la session si nécessaire.
-        client.auth.set_session(access_token, refresh_token)
-        auth_session = client.auth.get_session()
+        # set_session renouvelle le jeton si nécessaire.
+        response = client.auth.set_session(access_token, refresh_token)
+        session = response.session
 
-        if auth_session is None or not auth_session.access_token:
+        if session is None or not session.access_token:
             clear_login()
             return None
 
-        save_session(auth_session)
-        access_token = auth_session.access_token
+        save_session(session)
 
-        # Validation du JWT par Supabase Auth, puis Bearer JWT pour PostgREST.
-        auth_response = client.auth.get_user(access_token)
-        user = auth_response.user
-
+        # Validation du JWT auprès de Supabase Auth.
+        user = client.auth.get_user(session.access_token).user
         if user is None:
             clear_login()
             return None
 
-        client.postgrest.auth(access_token)
+        # Le JWT est transmis à PostgREST : la RLS s'applique à cet utilisateur.
+        client.postgrest.auth(session.access_token)
 
         result = (
             client.table("profiles")
@@ -67,7 +71,7 @@ def get_context(required_role=None):
             .maybe_single()
             .execute()
         )
-        profile = result.data
+        profile = result.data if result is not None else None
 
         if not profile or not profile.get("is_active"):
             clear_login()
@@ -80,8 +84,8 @@ def get_context(required_role=None):
 
         if role == "client":
             confirmed = (
-                getattr(user, "email_confirmed_at", None)
-                or profile.get("email_confirmed_at")
+                    getattr(user, "email_confirmed_at", None)
+                    or profile.get("email_confirmed_at")
             )
             if not confirmed or profile.get("validation_status") != "approved":
                 clear_login()
@@ -95,16 +99,22 @@ def get_context(required_role=None):
         return client, user, profile
 
     except Exception:
-        # Un JWT expiré, révoqué, invalide ou un compte désactivé ferme la session.
+        # JWT expiré ou invalide, réseau coupé, compte désactivé : session fermée.
         clear_login()
         return None
 
 
 def require_context(role=None):
+    """Arrête la page si la session est invalide ou si le rôle ne correspond pas."""
     context = get_context(required_role=role)
 
     if context is None:
         st.error("Session expirée, compte inactif ou accès refusé. Reconnecte-toi.")
         st.stop()
+
+    return context
+
+st.success("🕺  ⁉️ Parcourez les films via le bouton 👉🏻 « A l'affiche 📜 » à votre gauche, puis créez un compte pour réserver votre séance. 📽️")
+
 
     return context
