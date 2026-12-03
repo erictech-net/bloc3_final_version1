@@ -1,2 +1,11 @@
-streamlit
-supabase
+# la liste des dependances que j'ai installé pour ce projet.
+
+streamlit>=1.37
+supabase>=2.5
+python-dotenv>=1.0
+requests>=2.32
+fastapi>=0.110
+uvicorn>=0.29
+pytest>=8.0
+Qrcode[pil]
+pillow
