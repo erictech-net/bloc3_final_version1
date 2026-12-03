@@ -1,24 +1,41 @@
-Ce site CineCréa permet de gerer la reservation, creation de compte, delivrance des tickets, et la gestion des roles, telque admin, vendeur, client avec une vigilence sur la securité (JWT...)
+CineCréa, la billetterie de cinéma sécurisée
+CineCréa est une application de réservation de séances de cinéma. Elle gère la création de comptes, la réservation, la
+délivrance des billets et la gestion des rôles (admin, vendeur, client). La sécurité est au cœur du projet, avec
+authentification par JWT et accès aux données contrôlé par Supabase (RLS).
 
-1. Côté (Backend sécurisé)
-Le backend doit avoir accès à la SERVICE_ROLE_KEY pour faire des opérations administratives sur Supabase (bypass RLS), mais pour l'instant le fasapi fera l'ojet d'une prochaine étape du develippement.
+voici le shema pour comprendre:
 
-# app.py (Streamlit)
-# supabase
-import os
-import requests
-from dotenv import load_dotenv
+                 ┌──────────────────────────┐
+                 │   Utilisateur (navigateur)│
+                 │  client / vendeur / admin │
+                 └─────────────┬────────────┘
+                               │ HTTPS
+                               ▼
+                 ┌──────────────────────────┐
+                 │   app.py (Streamlit)      │
+                 │   - Interface             │
+                 │   - Clé ANON uniquement   │
+                 │   - Secrets via           │
+                 │     st.secrets / .env     │
+                 └───────┬──────────┬───────┘
+                         │          │
+        Login, JWT ──────┘          └────── Requêtes (JWT utilisateur)
+                         │                          │
+                         ▼                          ▼
+        ┌────────────────────────────────────────────────────────┐
+        │                      Supabase                          │
+        │  ┌──────────────┐   ┌─────────────────────────────┐    │
+        │  │  Auth        │   │  PostgreSQL                 │    │
+        │  │  (comptes,   │   │  - séances, réservations,   │    │
+        │  │   JWT)       │   │    billets, rôles           │    │
+        │  └──────────────┘   │  - Politiques RLS           │    │
+        │                     └─────────────────────────────┘    │
+        └───────────────────────────▲────────────────────────────┘
+                                    │ SERVICE_ROLE_KEY
+                                    │ (contourne la RLS)
+                 ┌──────────────────┴───────────┐
+                 │   app_cinecrea.py (FastAPI)  │
+                 │   - Opérations admin         │
+                 │   - Étape future             │
+                 └──────────────────────────────┘
 
-load_dotenv()
-
-⚠️ Règles de sécurité essentielles
-1. .gitignore obligatoire : Ajoutez toujours .env dans mon .gitignore
-gitignore
-Copier
-.env
-.env.local
-__pycache__/
-*.pyc
-  .secret.toml
-
-2. Variables Streamlit : Dans Streamlit Cloud, dans Settings → Secrets et  je colle mes variables au format TOML ou j'utilise st.secrets["SUPABASE_URL"]
