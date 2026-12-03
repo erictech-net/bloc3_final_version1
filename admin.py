@@ -3,7 +3,7 @@
 
 import streamlit as st
 
-#from supabase_client import require_context
+from supabase_client import require_context
 
 
 def _changer_profil(client, profile_id, changes, message):
