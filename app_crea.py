@@ -77,6 +77,7 @@ st.markdown("""
 </footer>
 """, unsafe_allow_html=True)
 
+st.success("🕺  ⁉️ Votre prochaine séance de cinéma commence ici ! 🎬 Cliquez sur 👉🏻 « À l'affiche en haut 📜 » à gauche, ou sur la flèche sur votre téléphone, pour parcourir tous les films. Ensuite, créez votre compte et réservez votre place avant que les meilleures séances ne se remplissent ! 📽️")
 
 #------------------------------------------------------
 # Entete de ma page
@@ -103,7 +104,6 @@ st.set_page_config(
 apply_theme()
 st.write("CINECRÉA 🕺, un espace cinéma qui vous appartient, votre rendez-vous avec les histoires. Installez-vous, laissez-vous porter par l'écran et retrouvez la magie du grand écran. ")
 st.header("Welcome to cinécréa")
-st.success("🕺  ⁉️ Votre prochaine séance de cinéma commence ici ! 🎬 Cliquez sur 👉🏻 « À l'affiche en haut 📜 » à gauche, ou sur la flèche sur votre téléphone, pour parcourir tous les films. Ensuite, créez votre compte et réservez votre place avant que les meilleures séances ne se remplissent ! 📽️")
 
 # Message affiché après un st.rerun()
 if "flash" in st.session_state:
