@@ -11,9 +11,9 @@ def _changer_profil(client, profile_id, changes, message):
     try:
         client.table("profiles").update(changes).eq("id", profile_id).execute()
     except Exception as exc:
-        st.error("Mise à jour impossible.")
-        st.caption(f"Détail technique : {exc}")
-        return
+    st.error("Mise à jour impossible.")
+    st.caption(f"Détail technique : {exc}")
+    return
 
     st.session_state["flash"] = message
     st.rerun()
