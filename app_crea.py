@@ -124,6 +124,7 @@ if ctx is None:
     with st.sidebar:
         st.title("🎬 Cinéma 🗼")
         st.caption("Votre prochaine séance commence ici 🕺 📽️ .")
+        st.write("**","🗼")
         st.divider()
 
         if st.button("🎞️ À l’affiche  ", use_container_width=True):
