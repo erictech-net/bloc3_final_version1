@@ -243,6 +243,6 @@ st.markdown(
     "</div>",
     unsafe_allow_html=True
 
-    def main() -> None:
-    apply_theme()
+   # def main() -> None:
+    #apply_theme()
 )
