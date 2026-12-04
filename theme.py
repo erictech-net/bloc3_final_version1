@@ -116,16 +116,16 @@ def apply_theme():
 
         [data-testid="stAlert"] *,
         [data-testid="stAlert"] p {
-            color: var(--cinema-green-dark) !important;
+            color: var(--cinema-white-green-dark) !important;
         }
 
         /* Liens et valeurs mises en évidence */
         a {
-            color: var(--cinema-gold-hover) !important;
+            color: var(--cinema-white-gold-hover) !important;
         }
 
         [data-testid="stMetricValue"] {
-            color: var(--cinema-gold) !important;
+            color: var(--cinema-white) !important;
         }
 
         /* Tableau admin : variables de couleurs du composant Streamlit */
