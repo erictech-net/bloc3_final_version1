@@ -13,6 +13,7 @@ from supabase_client import (
     new_supabase_client,
 )
 
+
 #---------------- THEME & STYLE -----------------------------------
 st.markdown("""
 <style>
@@ -75,6 +76,19 @@ st.markdown("""
         <a href="#" aria-label="LinkedIn">LinkedIn</a>
     </div>
 </footer>
+""", unsafe_allow_html=True)
+
+#------------------------------------------------------
+# Entete de ma page
+#------------------------------------------------------
+st.markdown("""
+<div class="top-page">
+    <div>
+        <h1>🎬 Cinéma<span>.</span></h1>
+        <p>Votre prochaine séance commence ici.</p>
+    </div>
+    <div class="beta">VERSION BÊTA</div>
+</div>
 """, unsafe_allow_html=True)
 
 #------------------------------------------------------
