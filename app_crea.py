@@ -1,21 +1,17 @@
 import streamlit as st
-from datetime import datetime, timezone
-from supabase import create_client
-from theme import apply_theme
-#from pages import rgpd_consentement
+
+import admin
 import catalogue
 import page_client
 import login
 import registre
 import vendeur
-import admin
 
 from supabase_client import (
     clear_login,
     get_context,
-    new_supabase_client
+    new_supabase_client,
 )
-
 
 #---------------- THEME & STYLE -----------------------------------
 st.markdown("""
