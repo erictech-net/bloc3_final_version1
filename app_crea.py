@@ -1,5 +1,5 @@
 import streamlit as st
-
+import config
 import admin
 import catalogue
 import page_client
