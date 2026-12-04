@@ -1,5 +1,5 @@
 import streamlit as st
-
+from config import config
 import admin
 import catalogue
 import page_client
@@ -12,38 +12,71 @@ from supabase_client import (
     get_context,
     new_supabase_client,
 )
-
-
+config()
 #---------------- THEME & STYLE -----------------------------------
-[theme]
-
-# Couleur des boutons, liens et éléments actifs
-primaryColor = "#D8B46A"
-
-# Fond principal de l'application
-backgroundColor = "#100C18"
-
-# Fond des cartes, menus et sections secondaires
-secondaryBackgroundColor = "#1F2930"
-
-# Texte principal
-textColor = "#FFF9ED"
-
-# Police moderne
-font = "sans serif"
-
-#------------------------------------------------------
-# Entete de ma page
-#------------------------------------------------------
 st.markdown("""
-<div class="top-page">
-    <div>
-        <h1>🎬 Cinéma<span>.</span></h1>
-        <p>Votre prochaine séance commence ici.</p>
-    </div>
-    <div class="beta">VERSION BÊTA</div>
-</div>
+<style>
+.bottom-page {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 48px;
+    padding: 16px 0;
+    border-top: 1px solid #ECCB80;
+    color: #FFFDF7;
+    font-size: 13px;
+}
+
+.bottom-page strong {
+    color: #ECCB80;
+    font-weight: 600;
+}
+
+.bottom-page span {
+    color: #E0D8E9;
+}
+
+.bottom-page .socials {
+    display: flex;
+    gap: 16px;
+}
+
+.bottom-page .socials a {
+    color: #FFFDF7;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.bottom-page .socials a:hover {
+    color: #ECCB80;
+}
+
+@media (max-width: 600px) {
+    .bottom-page {
+        flex-wrap: wrap;
+    }
+
+    .bottom-page span {
+        order: 3;
+        width: 100%;
+    }
+}
+</style>
 """, unsafe_allow_html=True)
+
+st.markdown("""
+<footer class="bottom-page">
+    <strong>Projet académique</strong>
+    <span>En cours de test · Version bêta · Usage pédagogique</span>
+    <div class="socials">
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="Facebook">Facebook</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+    </div>
+</footer>
+""", unsafe_allow_html=True)
+
 
 #------------------------------------------------------
 # Entete de ma page
