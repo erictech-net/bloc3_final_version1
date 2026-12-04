@@ -6,7 +6,7 @@ import page_client
 import login
 import registre
 import vendeur
-
+from theme import apply_theme
 from supabase_client import (
     clear_login,
     get_context,
@@ -99,6 +99,8 @@ st.set_page_config(
     page_icon="🎬",
     layout="wide"
 )
+# fond en couleur
+apply_theme()
 st.write("CINECRÉA 🕺, un espace cinéma qui vous appartient, votre rendez-vous avec les histoires. Installez-vous, laissez-vous porter par l'écran et retrouvez la magie du grand écran. ")
 st.header("Welcome to cinécréa")
 
@@ -240,4 +242,7 @@ st.markdown(
     "    <p style='color: white; margin: 5px 0 0 0; font-size: 0.85em; opacity: 0.9;'>Projet académique issu de cours de développement.</p>\n"
     "</div>",
     unsafe_allow_html=True
+
+    ef main() -> None:
+    apply_theme()
 )
