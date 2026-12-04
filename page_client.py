@@ -210,7 +210,6 @@ def annuler(reservation_id):
 
     return True, "Réservation annulée."
 
-
 def mes_reservations():
     """Liste les réservations de l'utilisateur connecté.
 
@@ -222,20 +221,26 @@ def mes_reservations():
         return []
 
     client, user, _ = context
+
     try:
         result = (
             client.table("reservations")
-            .select("id,seance_id,nb_places,total_price,status,payment_status,created_at")
+            .select(
+                "id,seance_id,nb_places,total_price,"
+                "status,payment_status,created_at"
+            )
             .eq("client_id", user.id)
             .order("created_at", desc=True)
             .execute()
         )
         return result.data or []
     except Exception as exc:
-        logger.warning("Echec lecture des réservations : %s", _message_erreur(exc))
+        logger.warning(
+            "Échec lecture des réservations : %s",
+            _message_erreur(exc),
+        )
         return []
-
-
+        
 def telecharger_billet(reservation_id):
     """Génère le billet PDF d'une réservation payée. Retourne (succes, message, pdf_bytes).
 
