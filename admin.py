@@ -1,6 +1,3 @@
-#------   Ici la gestion admin 
-
-
 import streamlit as st
 
 from supabase_client import require_context
@@ -9,11 +6,16 @@ from supabase_client import require_context
 def _changer_profil(client, profile_id, changes, message):
     """Met à jour un profil. st.rerun() est hors du try pour ne pas être intercepté."""
     try:
-        client.table("profiles").update(changes).eq("id", profile_id).execute()
+        (
+            client.table("profiles")
+            .update(changes)
+            .eq("id", profile_id)
+            .execute()
+        )
     except Exception as exc:
-    st.error("Mise à jour impossible.")
-    st.caption(f"Détail technique : {exc}")
-    return
+        st.error("Mise à jour impossible.")
+        st.caption(f"Détail technique : {exc}")
+        return
 
     st.session_state["flash"] = message
     st.rerun()
@@ -23,16 +25,16 @@ def _afficher_comptes(client, user):
     """Onglet Comptes : liste, filtre et actions d'activation ou de désactivation."""
     try:
         profiles = (
-                client.table("profiles")
-                .select(
-                    "id,email,full_name,role,is_active,validation_status,"
-                    "email_confirmed_at,created_at"
-                )
-                .order("created_at", desc=True)
-                .limit(1000)
-                .execute()
-                .data
-                or []
+            client.table("profiles")
+            .select(
+                "id,email,full_name,role,is_active,validation_status,"
+                "email_confirmed_at,created_at"
+            )
+            .order("created_at", desc=True)
+            .limit(1000)
+            .execute()
+            .data
+            or []
         )
     except Exception as exc:
         st.error("Impossible de charger les comptes.")
@@ -51,27 +53,28 @@ def _afficher_comptes(client, user):
 
     if status_filter == "À confirmer":
         filtered = [
-            p for p in profiles
-            if not p.get("email_confirmed_at")
-               or p.get("validation_status") == "pending"
+            profile
+            for profile in profiles
+            if not profile.get("email_confirmed_at")
+            or profile.get("validation_status") == "pending"
         ]
     elif status_filter == "Inactifs":
-        filtered = [p for p in profiles if not p.get("is_active")]
+        filtered = [profile for profile in profiles if not profile.get("is_active")]
     elif status_filter == "Actifs":
-        filtered = [p for p in profiles if p.get("is_active")]
+        filtered = [profile for profile in profiles if profile.get("is_active")]
 
     st.dataframe(
         [
             {
-                "Nom": p.get("full_name") or "—",
-                "Email": p.get("email") or "—",
-                "Rôle": p.get("role"),
-                "Validation": p.get("validation_status"),
-                "Email confirmé": bool(p.get("email_confirmed_at")),
-                "Actif": bool(p.get("is_active")),
-                "Créé le": p.get("created_at"),
+                "Nom": profile.get("full_name") or "—",
+                "Email": profile.get("email") or "—",
+                "Rôle": profile.get("role"),
+                "Validation": profile.get("validation_status"),
+                "Email confirmé": bool(profile.get("email_confirmed_at")),
+                "Actif": bool(profile.get("is_active")),
+                "Créé le": profile.get("created_at"),
             }
-            for p in filtered
+            for profile in filtered
         ],
         hide_index=True,
     )
@@ -111,15 +114,20 @@ def _afficher_comptes(client, user):
                 can_activate = not is_client or email_confirmed
 
                 if st.button(
-                        "Activer / approuver",
-                        key=f"activate_{profile_id}",
-                        disabled=not can_activate,
+                    "Activer / approuver",
+                    key=f"activate_{profile_id}",
+                    disabled=not can_activate,
                 ):
                     changes = {"is_active": True}
                     if is_client:
                         changes["validation_status"] = "approved"
 
-                    _changer_profil(client, profile_id, changes, "Compte activé.")
+                    _changer_profil(
+                        client,
+                        profile_id,
+                        changes,
+                        "Compte activé.",
+                    )
 
                 if is_client and not email_confirmed:
                     st.caption("Email à confirmer avant activation.")
@@ -131,16 +139,16 @@ def _afficher_reservations(client):
 
     try:
         reservations = (
-                client.table("reservations")
-                .select(
-                    "id,client_name,client_id,seance_id,total_price,"
-                    "status,payment_status,created_at"
-                )
-                .order("created_at", desc=True)
-                .limit(200)
-                .execute()
-                .data
-                or []
+            client.table("reservations")
+            .select(
+                "id,client_name,client_id,seance_id,total_price,"
+                "status,payment_status,created_at"
+            )
+            .order("created_at", desc=True)
+            .limit(200)
+            .execute()
+            .data
+            or []
         )
     except Exception as exc:
         st.error("Impossible de charger les réservations.")
@@ -175,13 +183,13 @@ def _afficher_journal(client):
 
     try:
         logs = (
-                client.table("audit_logs")
-                .select("created_at,actor_id,entity,action,row_id")
-                .order("created_at", desc=True)
-                .limit(100)
-                .execute()
-                .data
-                or []
+            client.table("audit_logs")
+            .select("created_at,actor_id,entity,action,row_id")
+            .order("created_at", desc=True)
+            .limit(100)
+            .execute()
+            .data
+            or []
         )
     except Exception as exc:
         st.error("Impossible de charger le journal.")
@@ -225,6 +233,3 @@ def render():
 
     with journal_tab:
         _afficher_journal(client)
-
-            st.error("Impossible de charger le journal.")
-            st.caption(str(exc))
