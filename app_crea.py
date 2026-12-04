@@ -77,7 +77,7 @@ st.markdown("""
 </footer>
 """, unsafe_allow_html=True)
 
-st.success("🕺  ⁉️ Votre prochaine séance de cinéma commence ici ! 🎬 Cliquez sur 👉🏻 « À l'affiche en haut 📜 » à gauche, ou sur la flèche sur votre téléphone, pour parcourir tous les films. Ensuite, créez votre compte et réservez votre place avant que les meilleures séances ne se remplissent ! 📽️")
+st.success("🕺  ⁉️ Votre prochaine séance de cinéma commence ici ! 🎬 Cliquez sur 👉🏻 « À l'affiche en haut 📜 » à gauche, ou sur la flèche sur votre téléphone, pour parcourir tous les films. Ensuite, créez votre compte et réservez votre place avant que les meilleures  📽️")
 
 #------------------------------------------------------
 # Entete de ma page
