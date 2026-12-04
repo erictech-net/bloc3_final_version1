@@ -77,7 +77,7 @@ st.markdown("""
 </footer>
 """, unsafe_allow_html=True)
 
-st.success ("🕺  ⁉️ xplorez la programmation en un instant : rendez-vous sur 👉🏻 « À l'affiche en haut 📜 »,
+st.success("🕺  ⁉️ Explorez la programmation en un instant : rendez-vous sur 👉🏻 « À l'affiche en haut 📜 »,
 à votre gauche, ou sur la flèche depuis votre mobile. Il ne vous reste plus qu'à créer votre compte pour réserver votre séance en toute simplicité. ")
 #------------------------------------------------------
 # Entete de ma page
