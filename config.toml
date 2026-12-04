@@ -1,7 +1,16 @@
 [theme]
 
-primaryColor = "#C9A45C"
-backgroundColor = "#0D0A12"
-secondaryBackgroundColor = "#241A2F"
-textColor = "#F8F1E3"
-font = "serif"
+# Couleur des boutons, liens et éléments actifs
+primaryColor = "#D8B46A"
+
+# Fond principal de l'application
+backgroundColor = "#100C18"
+
+# Fond des cartes, menus et sections secondaires
+secondaryBackgroundColor = "#1F2930"
+
+# Texte principal
+textColor = "#FFF9ED"
+
+# Police moderne
+font = "sans serif"
