@@ -15,68 +15,22 @@ from supabase_client import (
 
 
 #---------------- THEME & STYLE -----------------------------------
-st.markdown("""
-<style>
-.bottom-page {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-top: 48px;
-    padding: 16px 0;
-    border-top: 1px solid #ECCB80;
-    color: #FFFDF7;
-    font-size: 13px;
-}
+[theme]
 
-.bottom-page strong {
-    color: #ECCB80;
-    font-weight: 600;
-}
+# Couleur des boutons, liens et éléments actifs
+primaryColor = "#D8B46A"
 
-.bottom-page span {
-    color: #E0D8E9;
-}
+# Fond principal de l'application
+backgroundColor = "#100C18"
 
-.bottom-page .socials {
-    display: flex;
-    gap: 16px;
-}
+# Fond des cartes, menus et sections secondaires
+secondaryBackgroundColor = "#1F2930"
 
-.bottom-page .socials a {
-    color: #FFFDF7;
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
+# Texte principal
+textColor = "#FFF9ED"
 
-.bottom-page .socials a:hover {
-    color: #ECCB80;
-}
-
-@media (max-width: 600px) {
-    .bottom-page {
-        flex-wrap: wrap;
-    }
-
-    .bottom-page span {
-        order: 3;
-        width: 100%;
-    }
-}
-</style>
-""", unsafe_allow_html=True)
-
-st.markdown("""
-<footer class="bottom-page">
-    <strong>Projet académique</strong>
-    <span>En cours de test · Version bêta · Usage pédagogique</span>
-    <div class="socials">
-        <a href="#" aria-label="Instagram">Instagram</a>
-        <a href="#" aria-label="Facebook">Facebook</a>
-        <a href="#" aria-label="LinkedIn">LinkedIn</a>
-    </div>
-</footer>
-""", unsafe_allow_html=True)
+# Police moderne
+font = "sans serif"
 
 #------------------------------------------------------
 # Entete de ma page
