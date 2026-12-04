@@ -241,7 +241,7 @@ st.markdown(
     "    <p style='color: white; margin: 0; font-weight: bold;'>CinéCréa © 2026  ✨  Conçu pour des publics spécifiques, en nombre restreint. — Tous droits réservés</p>\n"
     "    <p style='color: white; margin: 5px 0 0 0; font-size: 0.85em; opacity: 0.9;'>Projet académique issu de cours de développement.</p>\n"
     "</div>",
-    unsafe_allow_html=True
+    unsafe_allow_html=None
 
     ef main() -> None:
     apply_theme()
