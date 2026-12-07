@@ -8,7 +8,7 @@ Dépendances : streamlit, supabase, reportlab, qrcode[pil]
 """
 import streamlit as st
 
-import logging
+import catalogue
 import connexion_base
 from datetime import datetime
 from io import BytesIO
@@ -44,8 +44,8 @@ def _formater_date(date_iso):
 
 def afficher_film(film):
     """Affiche la description et la note d'un film dans Streamlit."""
-        #st.write(film.get("description") or "Résumé à venir.")
-        #st.write(f"⭐ Note : {film.get('note', 0)}/10")
+        st.write(film.get("description") or "Résumé à venir.")
+        st.write(f"⭐ Note : {film.get('note', 0)}/10")
 
 
 def _generer_pdf(billet):
