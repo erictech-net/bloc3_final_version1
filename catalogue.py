@@ -48,7 +48,7 @@ with st.sidebar:
 page_active = st.session_state["page_active"]
 
 if page_active == "À l’affiche":
-    catalogue.afficher_catalogue(db)
+    catalogue(db)
 
 elif page_active == "Réserver":
     st.title("🎟️ Réservation")
