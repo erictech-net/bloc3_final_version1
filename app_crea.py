@@ -3,10 +3,10 @@ import streamlit as st
 
 import admin
 import catalogue
-import page_client
 import connexion_base
 import registre
 import vendeur
+from page_client import 
 from theme import apply_theme
 from supabase_client import (
     _get_config,
