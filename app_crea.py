@@ -194,6 +194,9 @@ else:
 
 # ---------------------------------------------------------
 # Affichage de la page choisie (un seul dispatch)
+
+# ---------------------------------------------------------
+# Affichage de la page choisie (un seul dispatch)
 # ---------------------------------------------------------
 if page == ADMIN:
     admin.render()
@@ -203,9 +206,39 @@ elif page == VENDEUR:
 
 elif page == MES_RESERVATIONS:
     page_client.render()
-    
-st.write("Fichier :", catalogue.__file__)
-st.write("Contenu :", [n for n in dir(catalogue) if not n.startswith("_")])
+
+elif page == AFFICHE:
+    catalogue.afficher_catalogue(db)
+
+elif page == RESERVER:
+    afficher_reservation(db)
+
+elif page == SE_CONNECTER:
+    connexion_base.render()
+
+elif page == CREER_COMPTE:
+    registre.render()
+
+
+# ---------------------------------------------------------
+# Pied de page
+# ---------------------------------------------------------
+st.markdown("""
+<footer class="bottom-page">
+    <strong>Projet académique</strong>
+    <span>En cours de test · Version bêta · Usage pédagogique</span>
+    <div class="socials">
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="Facebook">Facebook</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+    </div>
+</footer>
+""", unsafe_allow_html=True)
+
+#
+
+
+
 elif page == AFFICHE:
     catalogue.afficher_catalogue(db)
 
