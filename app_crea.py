@@ -255,9 +255,6 @@ elif page == "Réserver":
         # votre véritable formulaire de réservation.
         page_client.afficher_formulaire_reservation(client, film)
 
-
-elif page == "À l’affiche":
-    catalogue.afficher_catalogue(client)
         
 st.success("🕺  ⁉️ Votre prochaine séance de cinéma commence ici ! 🎬 Cliquez sur 👉🏻 « À l'affiche en haut 📜 » à gauche, ou sur la flèche sur votre téléphone, pour parcourir tous les films. Ensuite, créez votre compte et réservez votre place avant que les meilleures séances ne se remplissent ! 📽️")
 
