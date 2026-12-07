@@ -12,8 +12,8 @@ from supabase_client import (
     new_supabase_client,
     clear_login,
     save_session,
-    sign_in
-    sign_out
+    sign_in,
+    sign_out,
     get_context,
     require_context,
     )
