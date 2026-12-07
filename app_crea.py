@@ -1,6 +1,6 @@
 import streamlit as st
-from admin import _changer_profil, _afficher_comptes, _afficher_reservations, _afficher_journal, render
 
+import admin
 import catalogue
 import page_client
 import login
