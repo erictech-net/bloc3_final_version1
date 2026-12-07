@@ -136,6 +136,8 @@ ctx = get_context()
 
 if ctx is None:
     # Visiteur non connecté
+   
+        # Page par défaut pour un visiteur non connecté
     if "choix" not in st.session_state:
         st.session_state.choix = AFFICHE
 
@@ -144,15 +146,20 @@ if ctx is None:
         st.caption("Votre prochaine séance commence ici 🕺 📽️")
         st.divider()
 
-        if st.button("🎞️ À l’affiche", use_container_width=True):
+        if st.button("🎞️ À l’affiche", use_container_width=True, key="menu_affiche"):
             st.session_state.choix = AFFICHE
 
-        if st.button("🔐 Se connecter", use_container_width=True):
+        if st.button("🎟️ Réserver", use_container_width=True, key="menu_reserver"):
+            st.session_state.choix = RESERVER
+
+        if st.button("🔐 Se connecter", use_container_width=True, key="menu_connexion"):
             st.session_state.choix = SE_CONNECTER
 
-        if st.button("👤 Créer un compte", use_container_width=True):
+        if st.button("👤 Créer un compte", use_container_width=True, key="menu_inscription"):
             st.session_state.choix = CREER_COMPTE
 
+    # Les boutons ci-dessus sont traités avant cette ligne,
+    # donc la page affichée correspond au clic dans la même exécution.
     page = st.session_state.choix
     db = new_supabase_client()
 
