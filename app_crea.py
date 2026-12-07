@@ -235,9 +235,17 @@ st.markdown("""
 </footer>
 """, unsafe_allow_html=True)
 
-#
+## ---------------------------------------------------------
+# Affichage de la page choisie (un seul dispatch)
+# ---------------------------------------------------------
+if page == ADMIN:
+    admin.render()
 
+elif page == VENDEUR:
+    vendeur.render()
 
+elif page == MES_RESERVATIONS:
+    page_client.render()
 
 elif page == AFFICHE:
     catalogue.afficher_catalogue(db)
@@ -250,6 +258,22 @@ elif page == SE_CONNECTER:
 
 elif page == CREER_COMPTE:
     registre.render()
+
+
+# ---------------------------------------------------------
+# Pied de page
+# ---------------------------------------------------------
+st.markdown("""
+<footer class="bottom-page">
+    <strong>Projet académique</strong>
+    <span>En cours de test · Version bêta · Usage pédagogique</span>
+    <div class="socials">
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="Facebook">Facebook</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+    </div>
+</footer>
+""", unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------
