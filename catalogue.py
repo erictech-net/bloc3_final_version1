@@ -11,8 +11,6 @@ from supabase import create_client
     reponse = supabase.table("films").select("*").execute()
     """
 
-import streamlit as st
-
 
 def afficher_catalogue(db):
     st.title("🎬 À l’affiche 🕺")
