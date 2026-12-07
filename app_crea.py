@@ -6,7 +6,7 @@ import catalogue
 import connexion_base
 import registre
 import vendeur
-import page_client.client
+import page_client
 from theme import apply_theme
 from supabase_client import (
     _get_config,
