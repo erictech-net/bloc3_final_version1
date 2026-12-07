@@ -3,7 +3,7 @@ import streamlit as st
 import admin
 import catalogue
 import page_client
-import login
+import logging
 import registre
 import vendeur
 from theme import apply_theme
