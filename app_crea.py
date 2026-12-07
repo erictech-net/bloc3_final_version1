@@ -212,31 +212,49 @@ else:
     elif role == "vendeur":
         pages = [
             "Espace vendeur",
-            "À l’affiche"
+            "À l’affiche",
+            "Réserver"
         ]
 
     else:
         # Ici, le rôle est forcément "client"
         pages = [
             "À l’affiche",
-            "Mes réservations"
+            "Mes réservations",
+            "Reserver",
         ]
 
     # Navigation
     page = st.sidebar.radio(
-        "Navigation",
-        pages
-    )
+    "Navigation",
+    pages,
+    key="page_active",
+)
 
-    # Rendu des pages
-    if page == "Administration":
-        admin.render()
+if page == "Administration":
+    admin.render()
 
-    elif page == "Espace vendeur":
-        vendeur.render()
+elif page == "Espace vendeur":
+    vendeur.render()
 
-    elif page == "Mes réservations":
-        page_client.render()
+elif page == "Mes réservations":
+    page_client.render()
+
+elif page == "À l’affiche":
+    catalogue.afficher_catalogue(client)
+
+elif page == "Réserver":
+    film = st.session_state.get("film_a_reserver")
+
+    if film is None:
+        st.warning("Choisissez d’abord un film dans la section « À l’affiche ».")
+    else:
+        st.title(f"🎟️ Réserver : {film.get('titre', 'Film')}")
+
+        # Remplacez cette fonction par celle qui affiche
+        # votre véritable formulaire de réservation.
+        page_client.afficher_formulaire_reservation(client, film)
+
 
     elif page == "À l’affiche":
         catalogue.afficher_catalogue(client)
