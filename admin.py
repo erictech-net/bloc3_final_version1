@@ -1,6 +1,6 @@
 import streamlit as st
 
-from supabase_client import require_context
+from supabase_client import _get_config, new_supabase_client, clear_login, save_session, singn_in, sign_out, get context, require_context
 
 
 def _changer_profil(client, profile_id, changes, message):
