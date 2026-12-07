@@ -148,7 +148,7 @@ if ctx is None:
         )
 
     elif choix == "Se connecter":
-        login.render()
+        logging.render()
 
     elif choix == "Créer un compte":
         registre.render()
