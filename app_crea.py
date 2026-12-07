@@ -1,5 +1,3 @@
-# Bibliothèque standard (si nécessaire dans app_crea.py)
-# from datetime import datetime
 # Bibliothèques externes
 import streamlit as st
 
@@ -39,6 +37,7 @@ st.set_page_config(
 # 2. Thème
 apply_theme()
 
+# 3. Styles du pied de page
 st.markdown("""
 <style>
 .bottom-page {
@@ -70,7 +69,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# 3. En-tête
+# 4. En-tête
 st.markdown("""
 <div class="top-page">
     <div>
@@ -136,8 +135,6 @@ ctx = get_context()
 
 if ctx is None:
     # Visiteur non connecté
-   
-        # Page par défaut pour un visiteur non connecté
     if "choix" not in st.session_state:
         st.session_state.choix = AFFICHE
 
@@ -158,8 +155,7 @@ if ctx is None:
         if st.button("👤 Créer un compte", use_container_width=True, key="menu_inscription"):
             st.session_state.choix = CREER_COMPTE
 
-    # Les boutons ci-dessus sont traités avant cette ligne,
-    # donc la page affichée correspond au clic dans la même exécution.
+    # Les boutons ci-dessus sont traités avant cette ligne
     page = st.session_state.choix
     db = new_supabase_client()
 
@@ -201,9 +197,6 @@ else:
 
 # ---------------------------------------------------------
 # Affichage de la page choisie (un seul dispatch)
-
-# ---------------------------------------------------------
-# Affichage de la page choisie (un seul dispatch)
 # ---------------------------------------------------------
 if page == ADMIN:
     admin.render()
@@ -215,7 +208,7 @@ elif page == MES_RESERVATIONS:
     page_client.render()
 
 elif page == AFFICHE:
-    catalogue
+    catalogue.afficher_catalogue(db)
 
 elif page == RESERVER:
     afficher_reservation(db)
@@ -225,7 +218,6 @@ elif page == SE_CONNECTER:
 
 elif page == CREER_COMPTE:
     registre.render()
-
 
 
 # ---------------------------------------------------------
@@ -242,17 +234,3 @@ st.markdown("""
     </div>
 </footer>
 """, unsafe_allow_html=True)
-        
-st.success("🕺  ⁉️ Votre prochaine séance de cinéma commence ici ! 🎬 Cliquez sur 👉🏻 « À l'affiche en haut 📜 » à gauche, ou sur la flèche sur votre téléphone, pour parcourir tous les films. Ensuite, créez votre compte et réservez votre place avant que les meilleures séances ne se remplissent ! 📽️")
-
-st.divider()
-st.markdown(
-    "<div style='background: linear-gradient(90deg, #0a3d2e, #4a148c); padding: 10px; border-radius: 8px; text-align: center;'>\n"
-    "    <p style='color: white; margin: 0; font-weight: bold;'>CinéCréa © 2026  ✨  Conçu pour des publics spécifiques, en nombre restreint. — Tous droits réservés</p>\n"
-    "    <p style='color: white; margin: 5px 0 0 0; font-size: 0.85em; opacity: 0.9;'>Projet académique issu de cours de développement.</p>\n"
-    "</div>",
-    unsafe_allow_html=True
-
-   # def main() -> None:
-    #apply_theme()
-)
