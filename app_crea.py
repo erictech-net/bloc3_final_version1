@@ -208,7 +208,7 @@ elif page == MES_RESERVATIONS:
     page_client.render()
 
 elif page == AFFICHE:
-    catalogue.afficher_catalogue(db)
+    catalogue(db)
 
 elif page == RESERVER:
     afficher_reservation(db)
