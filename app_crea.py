@@ -1,6 +1,6 @@
 import streamlit as st
 #from supabase_client import new_supabase_client
-import page_client
+
 import admin
 import catalogue
 import connexion_base
@@ -17,7 +17,7 @@ from supabase_client import (
     get_context,
     require_context,
     )
-
+import page_client
 #---------------- THEME & STYLE -----------------------------------
 st.markdown("""
 <style>
