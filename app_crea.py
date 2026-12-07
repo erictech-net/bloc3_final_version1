@@ -254,8 +254,9 @@ elif page == "Réserver":
         st.title(f"🎟️ Réserver : {film.get('titre', 'Film')}")
 
         # Je remplace la fonction par celle qui affiche le catalogue
-      
-        page_client.afficher_formulaire_reservation(client, film)
+     elif page == "À l’affiche":
+        catalogue.afficher_catalogue(client)
+        #page_client.afficher_formulaire_reservation(client, film)
 
         
 st.success("🕺  ⁉️ Votre prochaine séance de cinéma commence ici ! 🎬 Cliquez sur 👉🏻 « À l'affiche en haut 📜 » à gauche, ou sur la flèche sur votre téléphone, pour parcourir tous les films. Ensuite, créez votre compte et réservez votre place avant que les meilleures séances ne se remplissent ! 📽️")
