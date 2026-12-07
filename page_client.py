@@ -7,9 +7,12 @@ donnée bancaire n'est saisie et aucun prestataire n'est appelé.
 Dépendances : streamlit, supabase, reportlab, qrcode[pil]
 """
 import streamlit as st
-import logging
+
 
 import connexion_base
+import logging
+import catalogue
+
 from datetime import datetime
 from io import BytesIO
 from zoneinfo import ZoneInfo
@@ -20,7 +23,7 @@ from reportlab.lib.utils import ImageReader
 from reportlab.pdfgen import canvas
 
 from supabase_client import get_context
-import catalogue
+
 
 logger = logging.getLogger(__name__)
 
