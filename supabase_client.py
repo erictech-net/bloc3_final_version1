@@ -1,14 +1,15 @@
 # Gestion de roles, securité JWT
-import logging
-import os
 
 import streamlit as st
+import logging
+import os
+import admin
 from dotenv import load_dotenv
 from supabase import Client, create_client
 
 load_dotenv()  # Développement local uniquement. En production : st.secrets ou variables d'environnement.
 
-@st.cache_resource
+#@st.cache_resource
 
 
 logger = logging.getLogger(__name__)
