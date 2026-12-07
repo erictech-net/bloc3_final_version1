@@ -1,5 +1,5 @@
 import streamlit as st
-from supabase_client import new_supabase_client
+#from supabase_client import new_supabase_client
 
 import admin
 import catalogue
