@@ -1,24 +1,25 @@
+# Bibliothèque standard (si nécessaire dans app_crea.py)
+# from datetime import datetime
+
+# Bibliothèques externes
 import streamlit as st
-#from supabase_client import new_supabase_client
 
-
-import connexion_base
-import registre
-import vendeur
-from theme import apply_theme
-from supabase_client import (
-    _get_config,
-    new_supabase_client,
-    clear_login,
-    save_session,
-    sign_in,
-    sign_out,
-    get_context,
-    require_context,
-    )
-import page_client
+# mes modules du projet
 import admin
 import catalogue
+import connexion_base
+import page_client
+import registre
+import vendeur
+
+from supabase_client import (
+    get_context,
+    new_supabase_client,
+    clear_login,
+)
+
+from theme import apply_theme
+
 #---------------- THEME & STYLE -----------------------------------
 st.markdown("""
 <style>
