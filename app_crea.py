@@ -238,26 +238,6 @@ st.markdown("""
 ## ---------------------------------------------------------
 # Affichage de la page choisie (un seul dispatch)
 # ---------------------------------------------------------
-if page == ADMIN:
-    admin.render()
-
-elif page == VENDEUR:
-    vendeur.render()
-
-elif page == MES_RESERVATIONS:
-    page_client.render()
-
-elif page == AFFICHE:
-    catalogue.afficher_catalogue(db)
-
-elif page == RESERVER:
-    afficher_reservation(db)
-
-elif page == SE_CONNECTER:
-    connexion_base.render()
-
-elif page == CREER_COMPTE:
-    registre.render()
 
 
 # ---------------------------------------------------------
