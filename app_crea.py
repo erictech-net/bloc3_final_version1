@@ -8,10 +8,11 @@ import streamlit as st
 import admin
 
 import connexion_base
-import page_client
+
 import registre
 import vendeur
 import catalogue
+import page_client
 from supabase_client import (
     get_context,
     new_supabase_client,
