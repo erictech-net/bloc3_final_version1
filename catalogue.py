@@ -1,93 +1,76 @@
 import streamlit as st
-import catalogue
-
-from supabase_client import new_supabase_client
 
 
-# Initialisation de la page
-st.set_page_config(
-    page_title="Cinéma",
-    page_icon="🎬",
-    layout="wide",
-)
+def afficher_catalogue(db):
+    """Affiche les films publiés.
 
+    db : client Supabase, transmis depuis app_crea.py.
+    """
+    st.title("🎬 À l’affiche 🕺")
+    st.caption("Choisissez un film pour découvrir le programme du cinéma.")
 
-# Initialisation de la session
-if "page_active" not in st.session_state:
-    st.session_state["page_active"] = "À l’affiche"
+    # 1. Chargement des films publiés
+    try:
+        result = (
+            db.table("films")
+            .select("id,titre,genre,description,note")
+            .eq("published", True)
+            .order("titre")
+            .execute()
+        )
+        films = result.data or []
+    except Exception as exc:
+        st.error("Impossible de charger le catalogue pour le moment.")
+        st.caption(f"Détail technique : {exc}")
+        return
 
+    if not films:
+        st.info("Aucun film n’est à l’affiche.")
+        return
 
-# Connexion à Supabase
-db = new_supabase_client()
+    # 2. Filtres : genre et recherche texte
+    genres = sorted({f["genre"] for f in films if f.get("genre")})
 
+    col_genre, col_recherche = st.columns(2)
+    with col_genre:
+        genre_choisi = st.selectbox("Genre", ["Tous les genres", *genres])
+    with col_recherche:
+        recherche = st.text_input("Rechercher un film", placeholder="Ex. raclette")
 
-# Menu latéral
-with st.sidebar:
-    st.title("🎬 Cinéma 🗼")
-    st.caption("Votre prochaine séance commence ici 🕺📽️")
-    st.divider()
+    films_affiches = films
 
-    if st.button("🎞️ À l’affiche", use_container_width=True):
-        st.session_state["page_active"] = "À l’affiche"
-        st.rerun()
+    if genre_choisi != "Tous les genres":
+        films_affiches = [f for f in films_affiches if f.get("genre") == genre_choisi]
 
-    if st.button("🔐 Se connecter", use_container_width=True):
-        st.session_state["page_active"] = "Se connecter"
-        st.rerun()
+    terme = recherche.strip().casefold()
+    if terme:
+        films_affiches = [
+            f for f in films_affiches
+            if terme in (f.get("titre") or "").casefold()
+            or terme in (f.get("description") or "").casefold()
+        ]
 
-    if st.button("👤 Créer un compte", use_container_width=True):
-        st.session_state["page_active"] = "Créer un compte"
-        st.rerun()
+    if not films_affiches:
+        st.info("Aucun film ne correspond à votre recherche.")
+        return
 
-    if st.button("🎟️ Réserver", use_container_width=True):
-        st.session_state["page_active"] = "Réserver"
-        st.rerun()
+    st.caption(f"{len(films_affiches)} film(s) trouvé(s)")
 
+    # 3. Affichage des films
+    for film in films_affiches:
+        with st.container(border=True):
+            st.subheader(film.get("titre") or "Film sans titre")
 
-# Affichage de la page choisie
-page_active = st.session_state["page_active"]
+            infos = []
+            if film.get("genre"):
+                infos.append(film["genre"])
+            if film.get("note") is not None:
+                infos.append(f"★ {film['note']}")
+            if infos:
+                st.caption(" · ".join(infos))
 
-if page_active == "À l’affiche":
-    catalogue
+            st.write(film.get("description") or "Résumé à venir.")
 
-elif page_active == "Réserver":
-    st.title("🎟️ Réservation")
-
-    film = st.session_state.get("film_a_reserver")
-
-    if film is None:
-        st.warning("Veuillez d’abord choisir un film dans le catalogue.")
-    else:
-        st.subheader(film.get("titre", "Film sans titre"))
-        st.write(film.get("description") or "Résumé à venir.")
-
-        st.divider()
-
-        with st.form("formulaire_reservation"):
-            nom = st.text_input("Votre nom")
-            email = st.text_input("Votre adresse e-mail")
-            nombre_places = st.number_input(
-                "Nombre de places",
-                min_value=1,
-                max_value=20,
-                value=1,
-                step=1,
-            )
-
-            envoyer = st.form_submit_button("Confirmer la réservation")
-
-            if envoyer:
-                if not nom or not email:
-                    st.error("Veuillez remplir votre nom et votre adresse e-mail.")
-                else:
-                    st.success(
-                        f"Réservation enregistrée pour {film.get('titre')}."
-                    )
-
-elif page_active == "Se connecter":
-    st.title("🔐 Se connecter")
-    st.info("Votre formulaire de connexion doit être affiché ici.")
-
-elif page_active == "Créer un compte":
-    st.title("👤 Créer un compte")
-    st.info("Votre formulaire de création de compte doit être affiché ici.")
+            if st.button("Choisir ce film", key=f"choisir_{film['id']}"):
+                st.session_state["film_a_reserver"] = film
+                st.success("Film sélectionné. Ouvrez « Réserver » dans le menu à gauche.")
