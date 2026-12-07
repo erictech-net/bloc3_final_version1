@@ -6,13 +6,13 @@ import streamlit as st
 
 # mes modules du projet
 import admin
-
+import catalogue
+import page_client
 import connexion_base
 
 import registre
 import vendeur
-import catalogue
-import page_client
+
 from supabase_client import (
     get_context,
     new_supabase_client,
