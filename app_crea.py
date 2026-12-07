@@ -8,10 +8,15 @@ import registre
 import vendeur
 from theme import apply_theme
 from supabase_client import (
-    clear_login,
-    get_context,
+    _get_config,
     new_supabase_client,
-)
+    clear_login,
+    save_session,
+    sign_in
+    sign_out
+    get_context,
+    require_context,
+    )
 
 #---------------- THEME & STYLE -----------------------------------
 st.markdown("""
