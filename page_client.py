@@ -7,7 +7,7 @@ donnée bancaire n'est saisie et aucun prestataire n'est appelé.
 Dépendances : streamlit, supabase, reportlab, qrcode[pil]
 """
 
-import connexion_baser
+import connexion_base
 from datetime import datetime
 from io import BytesIO
 from zoneinfo import ZoneInfo
