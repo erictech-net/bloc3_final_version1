@@ -6,14 +6,16 @@ donnée bancaire n'est saisie et aucun prestataire n'est appelé.
 
 Dépendances : streamlit, supabase, reportlab, qrcode[pil]
 """
+import streamlit as st
 
+import logging
 import connexion_base
 from datetime import datetime
 from io import BytesIO
 from zoneinfo import ZoneInfo
 
 import qrcode
-import streamlit as st
+
 from reportlab.lib.pagesizes import A5
 from reportlab.lib.units import mm
 from reportlab.lib.utils import ImageReader
