@@ -203,7 +203,9 @@ elif page == VENDEUR:
 
 elif page == MES_RESERVATIONS:
     page_client.render()
-
+    
+st.write("Fichier :", catalogue.__file__)
+st.write("Contenu :", [n for n in dir(catalogue) if not n.startswith("_")])
 elif page == AFFICHE:
     catalogue.afficher_catalogue(db)
 
