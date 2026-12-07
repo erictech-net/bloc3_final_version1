@@ -11,11 +11,10 @@ def afficher_catalogue(db):
     reponse = supabase.table("films").select("*").execute()
     """
 
-
-    st.title("🎬 À l’affiche🕺 ")
+def afficher_catalogue(db):
+    st.title("🎬 À l’affiche 🕺")
     st.caption("Choisis un film pour découvrir le programme du cinéma.")
 
-    # 1. Chargement des films publiés
     try:
         result = (
             db.table("films")
@@ -24,6 +23,36 @@ def afficher_catalogue(db):
             .order("titre")
             .execute()
         )
+        films = result.data or []
+
+    except Exception as e:
+        st.error(f"Impossible de charger les films : {e}")
+        return
+
+    if not films:
+        st.info("Aucun film n’est actuellement à l’affiche.")
+        return
+
+    for film in films:
+        st.subheader(film.get("titre", "Film sans titre"))
+
+        if film.get("genre"):
+            st.write(f"**Genre :** {film['genre']}")
+
+        st.write(film.get("description") or "Résumé à venir.")
+        st.write(f"⭐ Note : {film.get('note', 0)}/10")
+
+        if st.button(
+            "🎟️ Réserver",
+            key=f"reserver_{film['id']}",
+            use_container_width=True,
+        ):
+            st.session_state["film_a_reserver"] = film
+            st.session_state["page_active"] = "Réserver"
+            st.rerun()
+
+        st.divider()
+
         films = result.data or []
     except Exception as exc:
         st.error("Impossible de charger le catalogue pour le moment.")
