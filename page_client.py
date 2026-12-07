@@ -13,7 +13,7 @@ import connexion_base
 from datetime import datetime
 from io import BytesIO
 from zoneinfo import ZoneInfo
-
+import app_crea
 import qrcode
 
 from reportlab.lib.pagesizes import A5
