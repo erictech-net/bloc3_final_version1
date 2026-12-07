@@ -1,6 +1,15 @@
 import streamlit as st
 
-from supabase_client import clear_login, get_context, new_supabase_client, save_session
+from supabase_client import (
+    _get_config,
+    new_supabase_client,
+    clear_login,
+    save_session,
+    sign_in,
+    sign_out,
+    get_context,
+    require_context,
+    )
 
 
 def render():
