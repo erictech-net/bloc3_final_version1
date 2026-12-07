@@ -254,8 +254,8 @@ elif page == "Réserver":
         st.title(f"🎟️ Réserver : {film.get('titre', 'Film')}")
 
         # Je remplace la fonction par celle qui affiche le catalogue
-     elif page == "À l’affiche":
-        catalogue.afficher_catalogue(client)
+elif page == "À l’affiche":
+    catalogue.afficher_catalogue(client)
         #page_client.afficher_formulaire_reservation(client, film)
 
         
