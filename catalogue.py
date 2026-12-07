@@ -4,7 +4,7 @@ import catalogue
 from supabase_client import new_supabase_client
 
 
-# Initialisation de la page
+# Initialisation de la page (doit être la première commande Streamlit)
 st.set_page_config(
     page_title="Cinéma",
     page_icon="🎬",
@@ -17,8 +17,13 @@ if "page_active" not in st.session_state:
     st.session_state["page_active"] = "À l’affiche"
 
 
-# Connexion à Supabase
-db = new_supabase_client()
+# Connexion à Supabase (créée une seule fois, pas à chaque interaction)
+@st.cache_resource
+def get_db():
+    return new_supabase_client()
+
+
+db = get_db()
 
 
 # Menu latéral
@@ -27,21 +32,16 @@ with st.sidebar:
     st.caption("Votre prochaine séance commence ici 🕺📽️")
     st.divider()
 
-    if st.button("🎞️ À l’affiche", use_container_width=True):
-        st.session_state["page_active"] = "À l’affiche"
-        st.rerun()
+    boutons = {
+        "🎞️ À l’affiche": "À l’affiche",
+        "🔐 Se connecter": "Se connecter",
+        "👤 Créer un compte": "Créer un compte",
+        "🎟️ Réserver": "Réserver",
+    }
 
-    if st.button("🔐 Se connecter", use_container_width=True):
-        st.session_state["page_active"] = "Se connecter"
-        st.rerun()
-
-    if st.button("👤 Créer un compte", use_container_width=True):
-        st.session_state["page_active"] = "Créer un compte"
-        st.rerun()
-
-    if st.button("🎟️ Réserver", use_container_width=True):
-        st.session_state["page_active"] = "Réserver"
-        st.rerun()
+    for libelle, page in boutons.items():
+        if st.button(libelle, use_container_width=True, key=f"nav_{page}"):
+            st.session_state["page_active"] = page
 
 
 # Affichage de la page choisie
@@ -73,16 +73,18 @@ elif page_active == "Réserver":
                 value=1,
                 step=1,
             )
-
             envoyer = st.form_submit_button("Confirmer la réservation")
 
-            if envoyer:
-                if not nom or not email:
-                    st.error("Veuillez remplir votre nom et votre adresse e-mail.")
-                else:
-                    st.success(
-                        f"Réservation enregistrée pour {film.get('titre')}."
-                    )
+        if envoyer:
+            if not nom.strip() or "@" not in email:
+                st.error("Veuillez saisir un nom et une adresse e-mail valide.")
+            else:
+                st.success(
+                    f"Réservation enregistrée pour {film.get('titre')} "
+                    f"({nombre_places} place(s))."
+                )
+                # À compléter : enregistrement dans Supabase, par exemple
+                # db.table("reservations").insert({...}).execute()
 
 elif page_active == "Se connecter":
     st.title("🔐 Se connecter")
