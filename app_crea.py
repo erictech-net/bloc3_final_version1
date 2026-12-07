@@ -4,7 +4,7 @@ import streamlit as st
 import admin
 import catalogue
 import page_client
-import logging
+import connexion_base
 import registre
 import vendeur
 from theme import apply_theme
@@ -149,7 +149,7 @@ if ctx is None:
         )
 
     elif choix == "Se connecter":
-        logging.render()
+        connexion_base.render()
 
     elif choix == "Créer un compte":
         registre.render()
