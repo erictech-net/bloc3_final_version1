@@ -18,7 +18,7 @@ if "page_active" not in st.session_state:
 
 
 # Connexion à Supabase (créée une seule fois, pas à chaque interaction)
-@st.cache_resource
+#@st.cache_resource
 def get_db():
     return new_supabase_client()
 
