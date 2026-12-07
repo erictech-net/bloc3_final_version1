@@ -1,6 +1,6 @@
 import streamlit as st
 from supabase import create_client
-
+import app_crea
 
     """Affiche les films publiés.
     db : client Supabase (et non le tuple renvoyé par require_context()).
