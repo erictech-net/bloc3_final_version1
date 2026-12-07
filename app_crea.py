@@ -253,8 +253,8 @@ elif page == "Réserver":
     else:
         st.title(f"🎟️ Réserver : {film.get('titre', 'Film')}")
 
-        # Remplacez cette fonction par celle qui affiche
-        # votre véritable formulaire de réservation.
+        # Je remplace la fonction par celle qui affiche le catalogue
+      
         page_client.afficher_formulaire_reservation(client, film)
 
         
