@@ -1,6 +1,5 @@
 import streamlit as st
-import app_crea
-from supabase_client import _get_config, new_supabase_client, clear_login, save_session, singn_in, sign_out, get context, require_context
+from supabase_client import require_context
 
 
 def _changer_profil(client, profile_id, changes, message):
@@ -218,6 +217,10 @@ def _afficher_journal(client):
 def render():
     client, user, _ = require_context("admin")
 
+    flash = st.session_state.pop("flash", None)
+    if flash:
+        st.success(flash)
+
     st.title("🛡️ Administration")
     st.caption("Comptes, réservations et journal des événements.")
 
@@ -233,3 +236,7 @@ def render():
 
     with journal_tab:
         _afficher_journal(client)
+
+
+if __name__ == "__main__":
+    render()
