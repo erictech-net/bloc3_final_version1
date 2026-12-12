@@ -17,7 +17,7 @@ def afficher_catalogue_public(supabase):
     .limit(9)
     .execute() )
 
-films = res.data
+    films = res.data
     
         
     if not films:
