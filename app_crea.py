@@ -4,7 +4,7 @@
 
 import streamlit as st
 from supabase_client import new_supabase_client as get_supabase_client
-from theme import appliquer_charte_graphique, afficher_header
+from theme import appliquer_charte_graphique, afficher_header, afficher_footer
 from rgpd_consentement import afficher_banniere_rgpd, afficher_lecteur_audio
 from connexion_base import se_connecter_utilisateur
 from registre import afficher_formulaire_inscription
