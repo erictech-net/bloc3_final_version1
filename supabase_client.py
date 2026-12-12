@@ -5,8 +5,8 @@
 import streamlit as st
 from supabase import create_client, Client
 
-SUPABASE_URL = st.secrets.get("SUPABASE_URL", "https://votre-projet.supabase.co")
-SUPABASE_KEY = st.secrets.get("SUPABASE_KEY", "votre-cle-publique-anon")
+url = _get_config("SUPABASE_URL")
+key = _get_config("SUPABASE_PUBLISHABLE_KEY")
 
 @st.cache_resource
 def get_supabase_client() -> Client:
@@ -14,4 +14,4 @@ def get_supabase_client() -> Client:
     J'initialise et mets en cache le client Supabase.
     Pourquoi : Évite de recréer les sockets réseau à chaque rechargement de Streamlit.
     """
-    return create_client(SUPABASE_URL, SUPABASE_KEY)
+    return create_client(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
