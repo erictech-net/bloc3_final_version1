@@ -1,236 +1,75 @@
-# Bibliothèques externes
+# app.py
+# Je centralise l'initialisation de la page, l'authentification, le routage et le thème.
+
 import streamlit as st
+from supabase_client import get_supabase_client
+from theme import appliquer_charte_graphique, afficher_header
+from rgpd_consentement import afficher_banniere_rgpd, afficher_lecteur_audio
+from connexion_base import se_connecter_utilisateur
+from registre import afficher_formulaire_inscription
+from catalogue import afficher_catalogue_public
+from page_client import render_client_page
+from vendeur import render_vendeur_page
+from admin import render_admin_page
 
-# Modules du projet
-import admin
-import catalogue
-import page_client
-import connexion_base
-import registre
-import vendeur
+# 1. Configuration initiale
+st.set_page_config(page_title="Cinéma Premier", page_icon="🎬", layout="wide")
 
-from supabase_client import (
-    get_context,
-    new_supabase_client,
-    clear_login,
-)
-from theme import apply_theme
+# 2. Application de la charte visuelle et de la bannière RGPD
+appliquer_charte_graphique()
+afficher_banniere_rgpd()
+afficher_header()
 
+# 3. Client Supabase
+supabase = get_supabase_client()
 
-# Noms des pages (une seule source pour éviter les fautes de frappe)
-AFFICHE = "À l’affiche"
-RESERVER = "Réserver"
-ADMIN = "Administration"
-VENDEUR = "Espace vendeur"
-MES_RESERVATIONS = "Mes réservations"
-SE_CONNECTER = "Se connecter"
-CREER_COMPTE = "Créer un compte"
+# 4. État de session
+if "user" not in st.session_state:
+    st.session_state.user = None
+if "role" not in st.session_state:
+    st.session_state.role = "visiteur"
 
+# 5. Barre latérale de connexion et de navigation
+st.sidebar.title("🎬 Navigation")
 
-# 1. Configuration de la page : doit être la PREMIÈRE commande Streamlit
-st.set_page_config(
-    page_title="CINÉCREA 🗼",
-    page_icon="🎬",
-    layout="wide",
-)
-
-# 2. Thème
-apply_theme()
-
-# 3. Styles du pied de page
-st.markdown("""
-<style>
-.bottom-page {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-top: 48px;
-    padding: 16px 0;
-    border-top: 1px solid #ECCB80;
-    color: #FFFDF7;
-    font-size: 13px;
-}
-.bottom-page strong { color: #ECCB80; font-weight: 600; }
-.bottom-page span { color: #E0D8E9; }
-.bottom-page .socials { display: flex; gap: 16px; }
-.bottom-page .socials a {
-    color: #FFFDF7;
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-.bottom-page .socials a:hover { color: #ECCB80; }
-
-@media (max-width: 600px) {
-    .bottom-page { flex-wrap: wrap; }
-    .bottom-page span { order: 3; width: 100%; }
-}
-</style>
-""", unsafe_allow_html=True)
-
-
-# 4. En-tête
-st.markdown("""
-<div class="top-page">
-    <div>
-        <h1>🎬 Cinéma<span>.</span></h1>
-        <p>Votre prochaine séance commence ici.</p>
-    </div>
-    <div class="beta">VERSION BÊTA</div>
-</div>
-""", unsafe_allow_html=True)
-
-st.write("***")
-
-st.write(
-    "CINECRÉA 🕺, un espace cinéma qui vous appartient, votre rendez-vous "
-    "avec les histoires. Installez-vous, laissez-vous porter par l'écran "
-    "et retrouvez la magie du grand écran."
-)
-st.header("Welcome to cinécréa")
-
-# Message affiché après un st.rerun()
-if "flash" in st.session_state:
-    st.success(st.session_state.pop("flash"))
-
-
-# ---------------------------------------------------------
-# Fonction de réservation (page « Réserver »)
-# ---------------------------------------------------------
-def afficher_reservation(db):
-    st.title("🎟️ Réservation")
-
-    film = st.session_state.get("film_a_reserver")
-
-    if film is None:
-        st.warning("Choisissez d’abord un film dans la section « À l’affiche ».")
-        return
-
-    st.subheader(film.get("titre", "Film sans titre"))
-    st.write(film.get("description") or "Résumé à venir.")
-    st.divider()
-
-    with st.form("formulaire_reservation"):
-        nombre_places = st.number_input(
-            "Nombre de places",
-            min_value=1,
-            max_value=20,
-            value=1,
-            step=1,
-        )
-        envoyer = st.form_submit_button("Confirmer la réservation")
-
-    if envoyer:
-        st.success(
-            f"Réservation enregistrée pour {film.get('titre', 'ce film')} "
-            f"({nombre_places} place(s))."
-        )
-        # À compléter : enregistrement avec db, selon votre schéma.
-
-
-# ---------------------------------------------------------
-# Connexion et navigation
-# ---------------------------------------------------------
-ctx = get_context()
-
-if ctx is None:
-    # Visiteur non connecté
-    if "choix" not in st.session_state:
-        st.session_state.choix = AFFICHE
-
-    with st.sidebar:
-        st.title("🎬 Cinéma 🗼")
-        st.caption("Votre prochaine séance commence ici 🕺 📽️")
-        st.divider()
-
-        if st.button("🎞️ À l’affiche", use_container_width=True, key="menu_affiche"):
-            st.session_state.choix = AFFICHE
-
-        if st.button("🎟️ Réserver", use_container_width=True, key="menu_reserver"):
-            st.session_state.choix = RESERVER
-
-        if st.button("🔐 Se connecter", use_container_width=True, key="menu_connexion"):
-            st.session_state.choix = SE_CONNECTER
-
-        if st.button("👤 Créer un compte", use_container_width=True, key="menu_inscription"):
-            st.session_state.choix = CREER_COMPTE
-
-    # Les boutons ci-dessus sont traités avant cette ligne
-    page = st.session_state.choix
-    db = new_supabase_client()
-
+if not st.session_state.user:
+    with st.sidebar.expander("🔑 Connexion"):
+        email = st.text_input("Email", key="login_email")
+        password = st.text_input("Mot de passe", type="password", key="login_pwd")
+        if st.button("Se connecter"):
+            ok, msg, user_obj, role_str = se_connecter_utilisateur(supabase, email, password)
+            if ok:
+                st.session_state.user = user_obj
+                st.session_state.role = role_str
+                st.success(msg)
+                st.rerun()
+            else:
+                st.error(msg)
+    
+    with st.sidebar.expander("📝 Inscription"):
+        afficher_formulaire_inscription(supabase)
 else:
-    # Utilisateur connecté
-    client, user, profile = ctx
-    role = profile.get("role")
-
-    if role not in {"admin", "vendeur", "client"}:
-        st.error("Rôle utilisateur invalide ou non autorisé.")
-        st.stop()
-
-    st.sidebar.write(f"Connecté : {st.session_state.get('user_email', '')}")
-    st.sidebar.caption(f"Rôle : {role}")
-
+    st.sidebar.write(f"👤 **{st.session_state.user.email}**")
+    st.sidebar.caption(f"Rôle : `{st.session_state.role}`")
     if st.sidebar.button("Se déconnecter"):
-        try:
-            client.auth.sign_out()
-        except Exception:
-            pass
-        clear_login()
-        st.session_state["flash"] = "Vous êtes déconnecté."
+        supabase.auth.sign_out()
+        st.session_state.user = None
+        st.session_state.role = "visiteur"
         st.rerun()
 
-    if role == "admin":
-        pages = [ADMIN, AFFICHE]
-    elif role == "vendeur":
-        pages = [VENDEUR, AFFICHE, RESERVER]
-    else:
-        pages = [AFFICHE, MES_RESERVATIONS, RESERVER]
+# 6. Lecteur Audio d'accessibilité de page
+afficher_lecteur_audio("Cinéma Premier", "Bienvenue sur la plateforme de réservation du cinéma. Parcourez les films à l'affiche et réservez vos séances.")
 
-    page = st.sidebar.radio(
-        "Navigation",
-        pages,
-        key="navigation_connectee",
-    )
-    db = client
+# 7. Aiguillage des vues selon le rôle
+role = st.session_state.role
 
-
-# ---------------------------------------------------------
-# Affichage de la page choisie (un seul dispatch)
-# ---------------------------------------------------------
-if page == ADMIN:
-    admin.render()
-
-elif page == VENDEUR:
-    vendeur.render()
-
-elif page == MES_RESERVATIONS:
-    page_client.render()
-
-elif page == AFFICHE:
-    catalogue.afficher_catalogue(db)
-
-elif page == RESERVER:
-    afficher_reservation(db)
-
-elif page == SE_CONNECTER:
-    connexion_base.render()
-
-elif page == CREER_COMPTE:
-    registre.render()
-
-
-# ---------------------------------------------------------
-# Pied de page
-# ---------------------------------------------------------
-st.markdown("""
-<footer class="bottom-page">
-    <strong>Projet académique</strong>
-    <span>En cours de test · Version bêta · Usage pédagogique</span>
-    <div class="socials">
-        <a href="#" aria-label="Instagram">Instagram</a>
-        <a href="#" aria-label="Facebook">Facebook</a>
-        <a href="#" aria-label="LinkedIn">LinkedIn</a>
-    </div>
-</footer>
-""", unsafe_allow_html=True)
+if role == "admin":
+    render_admin_page(supabase)
+elif role == "vendeur":
+    render_vendeur_page(supabase)
+elif role == "client":
+    render_client_page(supabase)
+    st.divider()
+    afficher_catalogue_public(supabase)
+else:
+    afficher_catalogue_public(supabase)
