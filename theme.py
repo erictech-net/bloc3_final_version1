@@ -65,8 +65,8 @@ def afficher_header():
     st.markdown("""
     <div class="header-banner">
         <div>
-            <div style="color: #F5E6A8; font-size: 26px; font-weight: 800;">🎬 CINÉMA PREMIER</div>
-            <div style="color: #FFFFFF; font-size: 13px;">Réservations en ligne & Sécurité SSL/RLS</div>
+            <div style="color: #F5E6A8; font-size: 26px; font-weight: 800;">🎬 CINECREA </div>
+            <div style="color: #FFFFFF; font-size: 13px;">Réservations en ligne & Sécurité SSL/RLS par Eric NGS</div>
         </div>
         <div style="color: #F5E6A8; font-size: 12px; font-weight: bold;">
             🔒 Supabase Auth & JWT
