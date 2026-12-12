@@ -7,12 +7,19 @@ def afficher_catalogue_public(supabase):
     """
     Affiche la grille des 9 films à l'affiche (published = true).
     """
-    st.header("🍿 Films à l'affiche")
-    
+    st.header("🍿 Films à l'affiche") 
+        
     # Récupération des 9 films maximum
-    res = supabase.table("films").select("*").eq("published", True).limit(9).execute()
-    films = res.data or []
+    res = (
+    supabase.table("films")
+    .select("*")
+    .eq("published", True)
+    .limit(9)
+    .execute() )
+
+films = res.data
     
+        
     if not films:
         st.info("Aucun film n'est actuellement publié à l'affiche.")
         return
