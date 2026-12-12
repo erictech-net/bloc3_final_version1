@@ -21,7 +21,7 @@ afficher_banniere_rgpd()
 afficher_header()
 
 # 3. Client Supabase
-supabase = _get_supabase_client()
+supabase = _get_config()
 
 # 4. État de session
 if "user" not in st.session_state:
