@@ -5,8 +5,8 @@
 import streamlit as st
 from supabase import create_client, Client
 
-url = _get_config("SUPABASE_URL")
-key = _get_config("SUPABASE_PUBLISHABLE_KEY")
+url = get_config("SUPABASE_URL")
+key = get_config("SUPABASE_PUBLISHABLE_KEY")
 
 @st.cache_resource
 def get_supabase_client() -> Client:
