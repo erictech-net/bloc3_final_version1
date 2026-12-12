@@ -3,7 +3,7 @@
 # l'injection de la charte visuelle, l'authentification et l'aiguillage dynamique des rôles.
 
 import streamlit as st
-from supabase_client import get_supabase_client
+from supabase_client import new_supabase_client as get_supabase_client
 from theme import appliquer_charte_graphique, afficher_header
 from rgpd_consentement import afficher_banniere_rgpd, afficher_lecteur_audio
 from connexion_base import se_connecter_utilisateur
