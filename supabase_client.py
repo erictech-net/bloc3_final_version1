@@ -9,14 +9,6 @@ load_dotenv()  # Développement local uniquement. En production : st.secrets ou 
 #@st.cache_resource
 
 
-logger = logging.getLogger(__name__)
-
-ALLOWED_ROLES = {"admin", "vendeur", "client"}
-PROFILE_COLUMNS = (
-    "id,email,username,role,is_active,validation_status,"
-    "full_name,phone,email_confirmed_at"
-)
-
 
 def _get_config(name: str) -> str:
     """Lit une variable depuis st.secrets, puis depuis l'environnement."""
