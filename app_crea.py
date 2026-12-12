@@ -15,7 +15,7 @@ from admin import render_admin_page
 
 # 1. Configuration initiale de la page Streamlit
 st.set_page_config(
-    page_title="Cinéma Premier",
+    page_title="CinéCréa 📽️ votre espace de partage pour vivre ensemble des moments forts, sur grand écran. 🕺  ",
     page_icon="🎬",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -37,7 +37,7 @@ if "role" not in st.session_state:
     st.session_state.role = "visiteur"
 
 # 5. Barre latérale de navigation et d'authentification
-st.sidebar.title("🎬 Navigation")
+st.sidebar.title("🎬 Navigation 📇 ")
 
 if not st.session_state.user:
     with st.sidebar.expander("🔑 Connexion"):
