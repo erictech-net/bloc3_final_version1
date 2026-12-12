@@ -73,3 +73,33 @@ def afficher_header():
         </div>
     </div>
     """, unsafe_allow_html=True)
+
+def afficher_footer():
+    """
+    J'affiche le bas de page officiel précisant la nature académique du projet et la version Beta.
+    """
+    st.markdown("""
+    <div style="
+        margin-top: 50px;
+        padding: 25px 20px;
+        background: linear-gradient(180deg, #050C24 0%, #0D0628 100%);
+        border-top: 2px solid #D4AF37;
+        border-radius: 12px 12px 0 0;
+        text-align: center;
+        color: #FFFFFF;
+        font-size: 13px;
+    ">
+        <div style="color: #F5E6A8; font-weight: 800; font-size: 15px; margin-bottom: 6px;">
+            🎓 PROJET ACADÉMIQUE — VERSION BETA v0.9 (ACCÈS RESTREINT)
+        </div>
+        <p style="margin: 4px 0; opacity: 0.9;">
+            Cette application est un <strong>prototype de démonstration technique</strong> réservé exclusivement à la verification par des professionnels spécifiquement autorisés. Elle n'est pas destinée au grand public.
+        </p>
+        <p style="margin: 4px 0; color: #FFE58F; font-weight: bold;">
+            ⚠️ AVERTISSEMENT PAIEMENT : Le module de paiement est <u>strictement fictif</u> (simulation de réservation temporaire). Aucun débit financier réel n'est effectué.
+        </p>
+        <div style="margin-top: 10px; opacity: 0.7; font-size: 11px;">
+            Architecture : sécurisée  par: E.NGS
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
