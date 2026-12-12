@@ -1,9 +1,10 @@
 # vendeur.py
 # Je construis l'espace vendeur pour la saisie manuelle des séances, la gestion des films et l'importation JSON du catalogue.
-
+import io
+import streamlit as st
+from PIL import Image
 import json
 from datetime import datetime, timedelta
-import streamlit as st
 
 def render_vendeur_page(supabase):
     """Interface vendeur : programmation de séances et import JSON."""
@@ -54,3 +55,31 @@ def render_vendeur_page(supabase):
                     st.rerun()
             except Exception as e:
                 st.error(f"Erreur d'importation : {str(e)}")
+
+# gestion des affiches films
+
+def optimiser_et_uploader_poster(supabase_client, uploaded_file, film_id: str) -> str:
+    """
+    Redimensionne l'image en miniature WebP (300x450) et l'envoie sur Supabase Storage.
+    Seuls le vendeur et l'admin peuvent exécuter cette action.
+    """
+    # 1. Redimensionnement et compression en WebP (Pillow)
+    img = Image.open(uploaded_file)
+    img.thumbnail((300, 450))  # Format miniature optimisé
+    
+    buffer = io.BytesIO()
+    img.save(buffer, format="WEBP", quality=80)
+    buffer.seek(0)
+    
+    file_path = f"film_{film_id}.webp"
+    
+    # 2. Upload dans le bucket Supabase Storage
+    supabase_client.storage.from_("posters").upload(
+        file_path, 
+        buffer.getvalue(), 
+        file_options={"content-type": "image/webp", "upsert": "true"}
+    )
+    
+    # 3. Récupération de l'URL publique générée
+    public_url = supabase_client.storage.from_("posters").get_public_url(file_path)
+    return public_url
