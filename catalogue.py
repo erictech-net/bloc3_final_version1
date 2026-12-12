@@ -4,14 +4,18 @@
 # J'ajoute ici un sélecteur de tri, un filtre par genre et une barre de recherche en haut de page.
 # Raison : Offrir au visiteur et au client une navigation fluide et ergonomique dans le catalogue.
 
-import streamlit as st
+@st.cache_data(ttl=300)  # Conserve le catalogue 5 minutes en mémoire sans requêter Supabase
+def charger_catalogue_en_cache(_supabase):
+    res = _supabase.table("films").select("id, titre, genre, note, description, poster_url").eq("published", True).execute()
+    return res.data or []
 
 def afficher_catalogue_public(supabase):
-    """
-    J'affiche le catalogue filtré et trié dynamiquement.
-    """
-    st.header("🍿 Catalogue des films à l'affiche")
-
+    st.header("🍿 Catalogue à l'affiche")
+    
+    # Lecture instantanée depuis le cache local Streamlit
+    films = charger_catalogue_en_cache(supabase)
+        # Réinitialisation du cache si un Vendeur/Admin publie une nouvelle affiche :
+    # st.cache_data.clear()
     if not supabase:
         st.warning("⚠️ La connexion à Supabase n'est pas initialisée. Vérifiez votre fichier secrets.toml ou .env.")
         return
