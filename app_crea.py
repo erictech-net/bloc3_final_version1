@@ -2,7 +2,7 @@
 # Je centralise l'initialisation de la page, l'authentification, le routage et le thème.
 
 import streamlit as st
-from supabase_client import get_supabase_client
+from supabase_client import _get_supabase_client
 from theme import appliquer_charte_graphique, afficher_header
 from rgpd_consentement import afficher_banniere_rgpd, afficher_lecteur_audio
 from connexion_base import se_connecter_utilisateur
@@ -21,7 +21,7 @@ afficher_banniere_rgpd()
 afficher_header()
 
 # 3. Client Supabase
-supabase = get_supabase_client()
+supabase = _get_supabase_client()
 
 # 4. État de session
 if "user" not in st.session_state:
