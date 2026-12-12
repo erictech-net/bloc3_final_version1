@@ -37,7 +37,7 @@ if "role" not in st.session_state:
     st.session_state.role = "visiteur"
 
 # 5. Barre latérale de navigation et d'authentification
-st.sidebar.title("🎬 Navigation 📇 ")
+st.sidebar.title("🎬 Navigation 📇 🗼 ")
 
 if not st.session_state.user:
     with st.sidebar.expander("🔑 Connexion"):
@@ -74,8 +74,8 @@ else:
 
 # 6. Lecteur audio d'accessibilité en haut de page (Synthèse vocale avec réglage de vitesse)
 afficher_lecteur_audio(
-    "Cinéma Premier",
-    "Bienvenue sur la plateforme du Cinéma Premier. Parcourez notre catalogue et réservez vos places en ligne."
+    "CinéCréa",
+    "Bienvenue sur la plateforme du CinéCréa. Parcourez notre catalogue et réservez vos places en ligne."
 )
 
 # 7. Aiguillage des vues selon le rôle de l'utilisateur connecté
