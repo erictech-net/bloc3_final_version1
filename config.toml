@@ -1,16 +1,15 @@
+# .streamlit/config.toml
+# Je personnalise ici la configuration globale de l'interface Streamlit.
+# Raison : Masquer le menu par défaut et fixer le port et le thème visuel natif.
+
 [theme]
-
-# Couleur des boutons, liens et éléments actifs
-primaryColor = "#D8B46A"
-
-# Fond principal de l'application
-backgroundColor = "#100C18"
-
-# Fond des cartes, menus et sections secondaires
-secondaryBackgroundColor = "#1F2930"
-
-# Texte principal
-textColor = "#FFF9ED"
-
-# Police moderne
+primaryColor = "#F5E6A8"
+backgroundColor = "#0D0628"
+secondaryBackgroundColor = "#050C24"
+textColor = "#FFFFFF"
 font = "sans serif"
+
+[server]
+headless = true
+port = 8501
+enableCORS = false
