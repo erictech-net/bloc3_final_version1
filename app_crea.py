@@ -1,8 +1,9 @@
 # app.py
-# Je centralise l'initialisation de la page, l'authentification, le routage et le thème.
+# Je centralise ici l'initialisation de la page, le rechargement d'état (st.rerun),
+# l'injection de la charte visuelle, l'authentification et l'aiguillage dynamique des rôles.
 
 import streamlit as st
-from supabase_client import _get_config, new_supabase_client
+from supabase_client import get_supabase_client
 from theme import appliquer_charte_graphique, afficher_header
 from rgpd_consentement import afficher_banniere_rgpd, afficher_lecteur_audio
 from connexion_base import se_connecter_utilisateur
@@ -12,55 +13,72 @@ from page_client import render_client_page
 from vendeur import render_vendeur_page
 from admin import render_admin_page
 
-# 1. Configuration initiale
-st.set_page_config(page_title="Cinéma Premier", page_icon="🎬", layout="wide")
+# 1. Configuration initiale de la page Streamlit
+st.set_page_config(
+    page_title="Cinéma Premier",
+    page_icon="🎬",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
 
-# 2. Application de la charte visuelle et de la bannière RGPD
+# 2. Application de la charte visuelle sombre & dorée et de la bannière RGPD
 appliquer_charte_graphique()
 afficher_banniere_rgpd()
 afficher_header()
 
-# 3. Client Supabase
-supabase = new_supabase_client
+# 3. Initialisation du client Supabase
+# ATTENTION : Je mets bien les parenthèses () pour exécuter la fonction et obtenir le client connecté !
+supabase = get_supabase_client()
 
-# 4. État de session
+# 4. Initialisation sécurisée de l'état de session (st.session_state)
 if "user" not in st.session_state:
     st.session_state.user = None
 if "role" not in st.session_state:
     st.session_state.role = "visiteur"
 
-# 5. Barre latérale de connexion et de navigation
+# 5. Barre latérale de navigation et d'authentification
 st.sidebar.title("🎬 Navigation")
 
 if not st.session_state.user:
     with st.sidebar.expander("🔑 Connexion"):
-        email = st.text_input("Email", key="login_email")
-        password = st.text_input("Mot de passe", type="password", key="login_pwd")
-        if st.button("Se connecter"):
+        email = st.text_input("Adresse Email", key="input_login_email")
+        password = st.text_input("Mot de passe", type="password", key="input_login_password")
+        
+        if st.button("Se connecter", key="btn_sidebar_login"):
             ok, msg, user_obj, role_str = se_connecter_utilisateur(supabase, email, password)
             if ok:
                 st.session_state.user = user_obj
                 st.session_state.role = role_str
                 st.success(msg)
+                # Je force le rechargement immédiat pour mettre à jour l'interface avec le rôle connecté
                 st.rerun()
             else:
                 st.error(msg)
-    
-    with st.sidebar.expander("📝 Inscription"):
+
+    with st.sidebar.expander("📝 Créer un compte client"):
         afficher_formulaire_inscription(supabase)
 else:
     st.sidebar.write(f"👤 **{st.session_state.user.email}**")
-    st.sidebar.caption(f"Rôle : `{st.session_state.role}`")
-    if st.sidebar.button("Se déconnecter"):
-        supabase.auth.sign_out()
+    st.sidebar.caption(f"Rôle actif : `{st.session_state.role}`")
+    
+    if st.sidebar.button("Se déconnecter", key="btn_sidebar_logout"):
+        if supabase:
+            try:
+                supabase.auth.sign_out()
+            except Exception:
+                pass
         st.session_state.user = None
         st.session_state.role = "visiteur"
+        # Je force le rechargement pour réinitialiser la session en mode visiteur
         st.rerun()
 
-# 6. Lecteur Audio d'accessibilité de page
-afficher_lecteur_audio("Cinéma Premier", "Bienvenue sur la plateforme de réservation du cinéma. Parcourez les films à l'affiche et réservez vos séances.")
+# 6. Lecteur audio d'accessibilité en haut de page (Synthèse vocale avec réglage de vitesse)
+afficher_lecteur_audio(
+    "Cinéma Premier",
+    "Bienvenue sur la plateforme du Cinéma Premier. Parcourez notre catalogue et réservez vos places en ligne."
+)
 
-# 7. Aiguillage des vues selon le rôle
+# 7. Aiguillage des vues selon le rôle de l'utilisateur connecté
 role = st.session_state.role
 
 if role == "admin":
@@ -72,4 +90,5 @@ elif role == "client":
     st.divider()
     afficher_catalogue_public(supabase)
 else:
+    # Rôle visiteur anonyme
     afficher_catalogue_public(supabase)
