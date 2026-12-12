@@ -91,9 +91,8 @@ elif role == "client":
     afficher_catalogue_public(supabase)
 else:
     # Rôle visiteur anonyme
- afficher_catalogue_public(supabase)
+    afficher_catalogue_public(supabase)
 # app.py (Fin du fichier)
 # ... [Aiguillage des rôles] ...
-
 # J'affiche le footer académique tout en bas de page
-afficher_footer()
+    afficher_footer()
