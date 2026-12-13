@@ -79,9 +79,9 @@ else:
         st.rerun()
 
 # 6. Lecteur audio d'accessibilité en haut de page (Synthèse vocale avec réglage de vitesse)
-afficher_lecteur_audio(
+afficher_lecteur_audio_local(
     "CinéCréa",
-    "Bienvenue sur la plateforme du CinéCréa. Parcourez notre catalogue et réservez vos places en ligne."
+    "Bienvenue sur la plateforme du CinéCréa 🕺 . Parcourez notre catalogue et réservez vos places en ligne."
 )
 
 # 7. Aiguillage des vues selon le rôle de l'utilisateur connecté
