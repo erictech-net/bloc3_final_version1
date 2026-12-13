@@ -7,8 +7,8 @@ from supabase_client import new_supabase_client as get_supabase_client
 from theme import appliquer_charte_graphique, afficher_header, afficher_footer
 from rgpd_consentement import afficher_banniere_rgpd, afficher_lecteur_audio_local
 from connexion_base import se_connecter_utilisateur
-from registre import afficher_formulaire_inscription
 from catalogue import afficher_catalogue_public, _obtenir_films_en_cache
+from registre import afficher_formulaire_inscription
 from page_client import render_client_page
 from vendeur import render_vendeur_page
 from admin import render_admin_page
