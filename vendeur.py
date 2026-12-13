@@ -80,6 +80,58 @@ def optimiser_et_uploader_poster(supabase_client, uploaded_file, film_id: str) -
         file_options={"content-type": "image/webp", "upsert": "true"}
     )
     
+    
     # 3. Récupération de l'URL publique générée
     public_url = supabase_client.storage.from_("posters").get_public_url(file_path)
     return public_url
+    
+def afficher_formulaire_programmation_seance(supabase):
+    st.subheader("🗓️ Programmer une nouvelle séance")
+
+    # 1. Récupération de tous les films enregistrés dans Supabase
+    try:
+        res_films = supabase.table("films").select("id, titre, genre").execute()
+        liste_films = res_films.data or []
+    except Exception as e:
+        st.error(f"❌ Erreur lors du chargement des films : {str(e)}")
+        return
+
+    if not liste_films:
+        st.warning("⚠️ Aucun film n'est disponible dans la base. Veuillez d'abord ajouter un film.")
+        return
+
+    # 2. Dictionnaire de correspondance : Nom lisible ➔ UUID Supabase
+    dict_films = {
+        f"{film['titre']} ({film.get('genre', 'N/A')})": film["id"] 
+        for film in liste_films
+    }
+
+    # 3. Menu déroulant pour le vendeur
+    titre_choisi = st.selectbox(
+        "🎬 Sélectionnez le film à programmer :",
+        options=list(dict_films.keys())
+    )
+
+    # L'ID exact du film sélectionné est récupéré instantanément
+    film_id_selectionne = dict_films[titre_choisi]
+
+    st.caption(f"🔑 ID système du film sélectionné : `{film_id_selectionne}`")
+
+    # 4. Formulaire pour la date, l'heure et la salle...
+    with st.form("form_nouvelle_seance"):
+        date_heure = st.datetime_input("Date et heure de la séance")
+        prix = st.number_input("Prix de la place (€)", min_value=5.0, max_value=25.0, value=10.0)
+        
+        btn_submit = st.form_submit_button("➕ Valider la séance")
+        
+        if btn_submit:
+            try:
+                # Création de la séance avec l'ID récupéré automatiquement
+                supabase.table("seances").insert({
+                    "film_id": film_id_selectionne,
+                    "date_heure": date_heure.isoformat(),
+                    "prix": prix
+                }).execute()
+                st.success(f"✅ Séance pour **{titre_choisi}** programmée avec succès !")
+            except Exception as err:
+                st.error(f"Erreur lors de la création : {str(err)}")
