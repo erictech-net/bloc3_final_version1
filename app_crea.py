@@ -26,11 +26,11 @@ st.set_page_config(
 appliquer_charte_graphique()
 afficher_banniere_rgpd()
 afficher_header()
-
 afficher_lecteur_audio_local(
-    "Cinéma Premier",
-    "Bienvenue sur la plateforme du Cinéma Premier. Parcourez notre catalogue et réservez vos places en ligne."
+    "CinéCréa votre espace Grand Ecran",
+    "Bienvenue sur la plateforme du CinéCréa 🕺 . Parcourez notre catalogue et réservez vos places en ligne."
 )
+
 
 # 3. Initialisation du client Supabase
 # ATTENTION : Je mets bien les parenthèses () pour exécuter la fonction et obtenir le client connecté !
@@ -78,13 +78,7 @@ else:
         # Je force le rechargement pour réinitialiser la session en mode visiteur
         st.rerun()
 
-# 6. Lecteur audio d'accessibilité en haut de page (Synthèse vocale avec réglage de vitesse)
-afficher_lecteur_audio_local(
-    "CinéCréa",
-    "Bienvenue sur la plateforme du CinéCréa 🕺 . Parcourez notre catalogue et réservez vos places en ligne."
-)
-
-# 7. Aiguillage des vues selon le rôle de l'utilisateur connecté
+# 6. Aiguillage des vues selon le rôle de l'utilisateur connecté
 role = st.session_state.role
 
 if role == "admin":
