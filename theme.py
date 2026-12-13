@@ -29,7 +29,7 @@ def appliquer_charte_graphique():
     }
     div.stButton > button, div.stDownloadButton > button {
         background: linear-gradient(135deg, #F5E6A8 0%, #D4AF37 100%) !important;
-        color: #050C24 !important;
+        color: #0A1F44 !important;
         font-weight: 800 !important;
         border: 1px solid #FFE58F !important;
         border-radius: 8px !important;
@@ -43,12 +43,12 @@ def appliquer_charte_graphique():
     }
     .stTextInput input, .stNumberInput input, .stSelectbox select {
         background-color: #FFFDF7 !important;
-        color: #050C24 !important;
+        color: #0A1F44 !important;
         font-weight: 700 !important;
         border: 1px solid #D4AF37 !important;
     }
     .header-banner {
-        background: linear-gradient(90deg, #18093C 0%, #050C24 50%, #18093C 100%);
+        background: linear-gradient(90deg, #18093C 0%, #0A1F44 50%, #18093C 100%);
         border-bottom: 2px solid #D4AF37;
         padding: 18px 25px;
         border-radius: 0 0 14px 14px;
