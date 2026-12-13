@@ -5,7 +5,7 @@
 import streamlit as st
 from supabase_client import new_supabase_client as get_supabase_client
 from theme import appliquer_charte_graphique, afficher_header, afficher_footer
-from rgpd_consentement import afficher_banniere_rgpd, afficher_lecteur_audio
+from rgpd_consentement import afficher_banniere_rgpd, afficher_lecteur_audio_local
 from connexion_base import se_connecter_utilisateur
 from registre import afficher_formulaire_inscription
 from catalogue import afficher_catalogue_public
@@ -20,11 +20,17 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
-
+# 1. En-tête et bannière RGPD
+# 2. Lecteur vocal local de page (ne s'affichera que si l'utilisateur ne l'a pas désactivé dans la RGPD)
 # 2. Application de la charte visuelle sombre & dorée et de la bannière RGPD
 appliquer_charte_graphique()
 afficher_banniere_rgpd()
 afficher_header()
+
+afficher_lecteur_audio_local(
+    "Cinéma Premier",
+    "Bienvenue sur la plateforme du Cinéma Premier. Parcourez notre catalogue et réservez vos places en ligne."
+)
 
 # 3. Initialisation du client Supabase
 # ATTENTION : Je mets bien les parenthèses () pour exécuter la fonction et obtenir le client connecté !
