@@ -168,20 +168,6 @@ def afficher_banniere_rgpd():
                     st.success("Vos préférences ont été enregistrées.")
                     st.rerun()
 
-Utilisation dans app.py
-Dans votre fichier principal app.py, vous pouvez appeler directement ces deux fonctions du même module :
-
-from rgpd_consentement import afficher_banniere_rgpd, afficher_lecteur_audio_local
-
-# 1. En-tête et bannière RGPD
-afficher_banniere_rgpd()
-
-# 2. Lecteur vocal local de page (ne s'affichera que si l'utilisateur ne l'a pas désactivé dans la RGPD)
-afficher_lecteur_audio_local(
-    "Cinéma Premier",
-    "Bienvenue sur la plateforme du Cinéma Premier. Parcourez notre catalogue et réservez vos places en ligne."
-)
-
 
 
                   
