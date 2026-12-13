@@ -31,7 +31,6 @@ afficher_lecteur_audio_local(
     "Bienvenue sur la plateforme du CinéCréa 🕺 . Parcourez notre catalogue et réservez vos places en ligne."
 )
 
-
 # 3. Initialisation du client Supabase
 # ATTENTION : Je mets bien les parenthèses () pour exécuter la fonction et obtenir le client connecté !
 supabase = get_supabase_client()
