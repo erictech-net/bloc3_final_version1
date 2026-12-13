@@ -70,3 +70,9 @@ def afficher_catalogue_public(supabase):
                             st.success(f"✅ Réservation #{res_rpc.data} effectuée avec succès !")
                         except Exception as e:
                             st.error(f"Échec de la réservation : {str(e)}")
+# catalogue.py (Extrait de l'affichage d'une carte film)
+IMAGE_PAR_DEFAUT = "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=300&h=450&fit=crop"
+
+poster_url = film.get("poster_url") or IMAGE_PAR_DEFAUT
+st.image(poster_url, caption=film.get("titre"), use_container_width=True)
+
