@@ -13,7 +13,7 @@ def appliquer_charte_graphique():
     <style>
     .stApp {
         background: linear-gradient(135deg, #0D0628 0%, #050C24 65%, #081236 100%) !important;
-        color: #FFFFFF !important;
+        color: #000080 !important;
         font-family: 'Segoe UI', system-ui, sans-serif;
     }
     section[data-testid="stSidebar"] {
