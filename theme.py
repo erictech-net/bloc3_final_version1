@@ -21,10 +21,10 @@ def appliquer_charte_graphique():
         border-right: 2px solid #3B1C70 !important;
     }
     section[data-testid="stSidebar"] * {
-        color: #050C24!important;
+        color: #F5E6A8!important;
     }
     h1, h2, h3, h4 {
-        color: #F5E6A8 !important;
+        color: #050C24) !important;
         font-weight: 700 !important;
     }
     div.stButton > button, div.stDownloadButton > button {
