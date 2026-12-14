@@ -25,7 +25,7 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
-)
+
 # 1. En-tête et bannière RGPD
 # 2. Lecteur vocal local de page (ne s'affichera que si l'utilisateur ne l'a pas désactivé dans la RGPD)
 # 2. Application de la charte visuelle sombre & dorée et de la bannière RGPD
