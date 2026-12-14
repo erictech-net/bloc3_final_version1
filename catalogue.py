@@ -20,7 +20,7 @@ def _obtenir_films_en_cache(_supabase):
         _supabase.table("films")
         .select("id, titre, genre, description, note, poster_url")
         .eq("published", True)
-        .limit(9)
+        .limit(12)
         .execute()
     )
     return res.data or []
@@ -33,7 +33,7 @@ def afficher_catalogue_public(supabase):
     """
     J'affiche le catalogue dans une grille 3x3 identique et symétrique.
     """
-    st.header("🍿 Catalogue des films à l'affiche 📽️ ")
+    st.header("🍿 Catalogue des films à l'affiche   📽️ ")
     st.success("🕺 Prêt pour une belle séance entre proches ? Sélectionnez votre film et identifiez-vous en haut à gauche pour réserver vos places.")
 
 
