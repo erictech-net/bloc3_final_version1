@@ -21,7 +21,7 @@ def appliquer_charte_graphique():
         border-right: 2px solid #3B1C70 !important;
     }
     section[data-testid="stSidebar"] * {
-        color: #FFFFFF !important;
+        color: #050C24!important;
     }
     h1, h2, h3, h4 {
         color: #F5E6A8 !important;
