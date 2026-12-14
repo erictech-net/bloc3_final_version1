@@ -27,11 +27,11 @@ def _obtenir_films_en_cache(_supabase):
 
 
 # *****************************************************************=
-# COMPOSANT CATALOGUE (3 Colonnes x 3 Rangées)
+# COMPOSANT CATALOGUE (je mets 3 Colonnes x 3 Rangées)
 # ====================================================================
 def afficher_catalogue_public(supabase):
     """
-    Affiche le catalogue dans une grille 3x3 identique et symétrique.
+    J'affiche le catalogue dans une grille 3x3 identique et symétrique.
     """
     st.header("🍿 Catalogue des films à l'affiche 📽️ ")
     st.success("🕺 Prêt pour une belle séance entre proches ? Sélectionnez votre film et identifiez-vous en haut à gauche pour réserver vos places.")
