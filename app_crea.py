@@ -1,3 +1,5 @@
+
+# la bannière RGPD, le catalogue public, l'espace vendeur et l'espace client.
 # app.py
 # Je centralise ici l'initialisation de la page, le rechargement d'état (st.rerun),
 # l'injection de la charte visuelle, l'authentification et l'aiguillage dynamique des rôles.
@@ -14,23 +16,15 @@ from vendeur import render_vendeur_page
 from admin import render_admin_page
 from espace_client import render_client_page
 
-
-# Routage selon le rôle en session
-if st.session_state.role == "vendeur":
-    render_vendeur_page(supabase)
-elif st.session_state.role == "client":
-    render_client_page(supabase)
-else:
-    afficher_catalogue_public(supabase)
-
-#
-
-# 1. Configuration initiale de la page Streamlit
+# ***************************************************************
+# 1. CONFIGURATION DE LA PAGE STREAMLIT
+# ====================================================================
 st.set_page_config(
-    page_title="CinéCréa 📽️ votre espace de partage pour vivre ensemble des moments forts, sur grand écran. 🕺  ",
+    page_title="CinéCréa",
     page_icon="🎬",
     layout="wide",
     initial_sidebar_state="expanded"
+)
 )
 # 1. En-tête et bannière RGPD
 # 2. Lecteur vocal local de page (ne s'affichera que si l'utilisateur ne l'a pas désactivé dans la RGPD)
@@ -43,67 +37,112 @@ afficher_lecteur_audio_local(
     "Bienvenue sur la plateforme du CinéCréa 🕺 . Parcourez notre catalogue et réservez vos places en ligne."
 )
 
-# 3. Initialisation du client Supabase
-# ATTENTION : Je mets bien les parenthèses () pour exécuter la fonction et obtenir le client connecté !
-supabase = get_supabase_client()
+# ====================================================================
+# 2. INITIALISATION ET CACHE DU CLIENT SUPABASE
+# ====================================================================
+@st.cache_resource
+def init_supabase() -> Client:
+    """Initialise l'instance unique du client Supabase depuis secrets.toml."""
+    url = st.secrets.get("SUPABASE_URL", "")
+    key = st.secrets.get("SUPABASE_KEY", "")
+    if not url or not key:
+        st.error("⚠️ Secrets Supabase manquants. Veuillez vérifier votre fichier .streamlit/secrets.toml")
+        st.stop()
+    return create_client(url, key)
 
-# 4. Initialisation sécurisée de l'état de session (st.session_state)
+supabase = init_supabase()
+
+
+# ====================================================================
+# 3. GESTION DE SESSION & SÉCURITÉ DES RÔLES
+# ====================================================================
 if "user" not in st.session_state:
     st.session_state.user = None
 if "role" not in st.session_state:
     st.session_state.role = "visiteur"
 
-# 5. Barre latérale de navigation et d'authentification
-st.sidebar.title("🎬 Navigation 📇 🗼 ")
+def obtenir_role_utilisateur(user_id: str) -> str:
+    """
+    Récupère le rôle de l'utilisateur depuis la table public.profiles.
+    Utilise .maybe_single() pour éviter l'erreur PGRST116 si le profil n'existe pas encore.
+    """
+    try:
+        res = supabase.table("profiles").select("role").eq("id", user_id).maybe_single().execute()
+        if res and res.data:
+            return res.data.get("role", "client")
+        return "client"
+    except Exception:
+        return "client"
 
+
+# ====================================================================
+# 4. EN-TÊTE GLOBAL & BANNIÈRE RGPD (Affichés sur toutes les pages)
+# ====================================================================
+afficher_banniere_rgpd()
+
+# Lecteur audio 100% local (s'affiche si l'utilisateur l'a autorisé dans ses choix RGPD)
+afficher_lecteur_audio_local(
+    "Cinéma Premier",
+    "Bienvenue sur la plateforme du Cinéma Premier. Consultez les films à l'affiche et réservez vos séances en ligne."
+)
+
+
+# ====================================================================
+# 5. BARRE LATÉRALE (SIDEBAR) : AUTHENTIFICATION & NAVIGATION
+# ====================================================================
+st.sidebar.title("🎬 Cinéma Premier")
+
+# A. Formulaire de connexion pour les visiteurs non authentifiés
 if not st.session_state.user:
-    with st.sidebar.expander("🔑 Connexion"):
-        email = st.text_input("Adresse Email", key="input_login_email")
-        password = st.text_input("Mot de passe", type="password", key="input_login_password")
-        
-        if st.button("Se connecter", key="btn_sidebar_login"):
-            ok, msg, user_obj, role_str = se_connecter_utilisateur(supabase, email, password)
-            if ok:
-                st.session_state.user = user_obj
-                st.session_state.role = role_str
-                st.success(msg)
-                # Je force le rechargement immédiat pour mettre à jour l'interface avec le rôle connecté
-                st.rerun()
-            else:
-                st.error(msg)
+    st.sidebar.subheader("🔑 Connexion Client / Vendeur")
+    with st.sidebar.form("form_login"):
+        email = st.text_input("Adresse e-mail")
+        password = st.text_input("Mot de passe", type="password")
+        btn_login = st.form_submit_button("Se connecter", use_container_width=True)
 
-    with st.sidebar.expander("📝 Créer un compte client"):
-        afficher_formulaire_inscription(supabase)
-else:
-    st.sidebar.write(f"👤 **{st.session_state.user.email}**")
-    st.sidebar.caption(f"Rôle actif : `{st.session_state.role}`")
-    
-    if st.sidebar.button("Se déconnecter", key="btn_sidebar_logout"):
-        if supabase:
+        if btn_login:
             try:
-                supabase.auth.sign_out()
+                res = supabase.auth.sign_in_with_password({"email": email, "password": password})
+                st.session_state.user = res.user
+                st.session_state.role = obtenir_role_utilisateur(res.user.id)
+                st.success("Connexion réussie !")
+                st.rerun()
             except Exception:
-                pass
+                st.error("Identifiants incorrects ou compte non confirmé.")
+
+# B. Menu pour les utilisateurs connectés
+else:
+    st.sidebar.success(f"👤 **{st.session_state.user.email}**")
+    st.sidebar.caption(f"Rôle : `{st.session_state.role.upper()}`")
+
+    # Options de navigation selon le rôle
+    options_nav = ["🍿 Catalogue Public"]
+    
+    if st.session_state.role in ["vendeur", "admin"]:
+        options_nav.append("🎥 Espace Vendeur")
+    
+    if st.session_state.role in ["client", "vendeur", "admin"]:
+        options_nav.append("🎟️ Mon Espace Client")
+
+    choix_page = st.sidebar.radio("Navigation", options=options_nav)
+
+    if st.sidebar.button("🚪 Déconnexion", use_container_width=True):
+        supabase.auth.sign_out()
         st.session_state.user = None
         st.session_state.role = "visiteur"
-        # Je force le rechargement pour réinitialiser la session en mode visiteur
         st.rerun()
 
-# 6. Aiguillage des vues selon le rôle de l'utilisateur connecté
-role = st.session_state.role
 
-if role == "admin":
-    render_admin_page(supabase)
-elif role == "vendeur":
-    render_vendeur_page(supabase)
-elif role == "client":
-    render_client_page(supabase)
-    st.divider()
-    afficher_catalogue_public(supabase)
+# ====================================================================
+# 6. ROUTAGE CENTRALISÉ DES PAGES
+# ====================================================================
+if st.session_state.user:
+    if choix_page == "🎥 Espace Vendeur":
+        render_vendeur_page(supabase)
+    elif choix_page == "🎟️ Mon Espace Client":
+        render_client_page(supabase)
+    else:
+        afficher_catalogue_public(supabase)
 else:
-    # Rôle visiteur anonyme
+    # Mode Visiteur : Catalogue public uniquement
     afficher_catalogue_public(supabase)
-# app.py (Fin du fichier)
-# ... [Aiguillage des rôles] ...
-# J'affiche le footer académique tout en bas de page
-    afficher_footer()
