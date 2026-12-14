@@ -12,7 +12,7 @@ def appliquer_charte_graphique():
     st.markdown("""
     <style>
     .stApp {
-        background: linear-gradient(135deg, #0D0628 0%, #050C24 65%, #000080 100%) !important;
+        background: linear-gradient(135deg, #0D0628 5%, #050C24 65%, #081236 100%) !important;
         color: #FFFFFF !important;
         font-family: 'Segoe UI', system-ui, sans-serif;
     }
@@ -24,11 +24,11 @@ def appliquer_charte_graphique():
         color: #F5E6A8!important;
     }
     h1, h2, h3, h4 {
-        color: #050C24) !important;
+        color: #050C24 !important;
         font-weight: 700 !important;
     }
     div.stButton > button, div.stDownloadButton > button {
-        background: linear-gradient(135deg, #F5E6A8 0%, #D4AF37 100%) !important;
+        background: linear-gradient(135deg, #F5E6A8 10%, #D4AF37 100%) !important;
         color: #!important;
         font-weight: 800 !important;
         border: 1px solid #FFE58F !important;
@@ -37,7 +37,7 @@ def appliquer_charte_graphique():
         box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3) !important;
     }
     div.stButton > button:hover {
-        background: linear-gradient(135deg, #050C24 0%, #F5E6A8 100%) !important;
+        background: linear-gradient(135deg, #050C24 5%, #F5E6A8 100%) !important;
         color: #020617 !important;
         transform: translateY(-2px);
     }
