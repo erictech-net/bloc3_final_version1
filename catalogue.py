@@ -20,7 +20,7 @@ def _obtenir_films_en_cache(_supabase):
         _supabase.table("films")
         .select("id, titre, genre, description, note, poster_url")
         .eq("published", True)
-        .limit(12)
+        .limit(9)
         .execute()
     )
     return res.data or []
