@@ -12,6 +12,18 @@ from registre import afficher_formulaire_inscription
 from page_client import render_client_page
 from vendeur import render_vendeur_page
 from admin import render_admin_page
+from espace_client import render_client_page
+
+
+# Routage selon le rôle en session
+if st.session_state.role == "vendeur":
+    render_vendeur_page(supabase)
+elif st.session_state.role == "client":
+    render_client_page(supabase)
+else:
+    afficher_catalogue_public(supabase)
+
+#
 
 # 1. Configuration initiale de la page Streamlit
 st.set_page_config(
