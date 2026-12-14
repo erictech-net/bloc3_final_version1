@@ -12,8 +12,8 @@ def appliquer_charte_graphique():
     st.markdown("""
     <style>
     .stApp {
-        background: linear-gradient(135deg, #0D0628 0%, #050C24 65%, #081236 100%) !important;
-        color: #000080 !important;
+        background: linear-gradient(135deg, #0D0628 0%, #050C24 65%, #000080 100%) !important;
+        color: #FFFFFF !important;
         font-family: 'Segoe UI', system-ui, sans-serif;
     }
     section[data-testid="stSidebar"] {
