@@ -29,7 +29,7 @@ def appliquer_charte_graphique():
     }
     div.stButton > button, div.stDownloadButton > button {
         background: linear-gradient(135deg, #F5E6A8 0%, #D4AF37 100%) !important;
-        color: #0A1F44 !important;
+        color: #!important;
         font-weight: 800 !important;
         border: 1px solid #FFE58F !important;
         border-radius: 8px !important;
@@ -37,7 +37,7 @@ def appliquer_charte_graphique():
         box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3) !important;
     }
     div.stButton > button:hover {
-        background: linear-gradient(135deg, #FFFFFF 0%, #F5E6A8 100%) !important;
+        background: linear-gradient(135deg, #050C24 0%, #F5E6A8 100%) !important;
         color: #020617 !important;
         transform: translateY(-2px);
     }
