@@ -28,8 +28,8 @@ def appliquer_charte_graphique():
         font-weight: 700 !important;
     }
     div.stButton > button, div.stDownloadButton > button {
-        background: linear-gradient(135deg, #F5E6A8 10%, #03224C 100%) !important;
-        color: #!important;
+        background: linear-gradient(135deg, #D4AF37 13%, #03224C 80%) !important;
+        color: #000080!important;
         font-weight: 800 !important;
         border: 1px solid #FFE58F !important;
         border-radius: 8px !important;
