@@ -24,7 +24,7 @@ def appliquer_charte_graphique():
         color: #F5E6A8!important;
     }
     h1, h2, h3, h4 {
-        color: #050C24 !important;
+        color: #FFFFFF !important;
         font-weight: 700 !important;
     }
     div.stButton > button, div.stDownloadButton > button {
