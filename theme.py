@@ -17,7 +17,7 @@ def appliquer_charte_graphique():
         font-family: 'Segoe UI', system-ui, sans-serif;
     }
     section[data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #050C24 0%, #0D0628 100%) !important;
+        background: linear-gradient(180deg, #050C24 20%, #0D0628 70%) !important;
         border-right: 2px solid #3B1C70 !important;
     }
     section[data-testid="stSidebar"] * {
@@ -28,7 +28,7 @@ def appliquer_charte_graphique():
         font-weight: 700 !important;
     }
     div.stButton > button, div.stDownloadButton > button {
-        background: linear-gradient(135deg, #D4AF37 13%, #03224C 40%) !important;
+        background: linear-gradient(135deg, #D4AF37 7%, #03224C 40%) !important;
         color: #FFFFFF!important;
         font-weight: 800 !important;
         border: 1px solid #FFE58F !important;
